@@ -1,0 +1,447 @@
+.screen {
+  width: 100%;
+  margin-inline: auto;
+  padding: 18px 22px 32px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  color: var(--text, #e9edf2);
+}
+
+.pageHeader,
+.historyPanel,
+.aboutPanel {
+  grid-column: 1 / -1;
+}
+
+.pageHeader {
+  display: grid;
+  gap: 6px;
+}
+
+.pageHeader h1 {
+  margin: 0;
+  font-size: 1.1em;
+  font-weight: 400;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.pageHeader p {
+  margin: 0;
+  color: var(--text-muted, #a5afbd);
+  font-size: 0.78em;
+  line-height: 1.5;
+}
+
+.panel {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+
+.settingBlock,
+.settingCopy {
+  min-width: 0;
+  display: grid;
+}
+
+.settingBlock {
+  gap: 12px;
+}
+
+.settingCopy {
+  gap: 5px;
+}
+
+.settingTitle {
+  color: var(--text, #e9edf2);
+  font-size: 0.95em;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.settingDescription {
+  max-width: 70ch;
+  color: var(--text-muted, #a5afbd);
+  font-size: 0.78em;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border, #687178);
+}
+
+.languageOptions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+}
+
+.languageOption,
+.motionOption {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.languageOption {
+  padding-inline: 2px;
+  color: var(--text, #e9edf2);
+  font-size: 0.95em;
+}
+
+.languageOption:hover,
+.languageOption:has(input:checked) {
+  color: var(--primary, #6ed9eb);
+}
+
+.motionOption {
+  align-items: flex-start;
+  padding-block: 5px;
+}
+
+.nativeControl {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.controlMark {
+  flex: 0 0 3ch;
+  min-width: 3ch;
+  white-space: pre;
+  color: var(--text, #e9edf2);
+}
+
+.nativeControl:checked ~ .controlMark {
+  color: var(--primary, #6ed9eb);
+}
+
+.select {
+  width: min(100%, 300px);
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--border, #687178);
+  border-radius: 0;
+  background: var(--surface, #04090d);
+  color: var(--text-muted, #a5afbd);
+  font: inherit;
+  font-size: 0.85em;
+}
+
+.select:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.privacyNotice {
+  margin: 0;
+  color: var(--success, #98db72);
+  font-size: 0.9em;
+  line-height: 1.6;
+}
+
+.securityList {
+  margin: 0;
+  display: grid;
+  gap: 20px;
+}
+
+.securityList > div {
+  padding-top: 18px;
+  border-top: 1px solid var(--border, #687178);
+}
+
+.securityList dt {
+  color: var(--text, #e9edf2);
+  font-size: 0.95em;
+  font-weight: 400;
+}
+
+.securityList dd {
+  max-width: 65ch;
+  margin: 6px 0 0;
+  color: var(--text-muted, #a5afbd);
+  font-size: 0.78em;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.clearButton {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 3px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--primary, #6ed9eb);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85em;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.clearButton:hover {
+  color: var(--error, #ff8a9a);
+}
+
+.emptyHistory {
+  min-height: 56px;
+  display: flex;
+  align-items: flex-start;
+  color: var(--text-muted, #a5afbd);
+}
+
+.emptyHistory p {
+  margin: 0;
+  font-size: 0.85em;
+  line-height: 1.6;
+}
+
+.historyColumns,
+.historyItem {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr) 8rem 13rem;
+  align-items: start;
+  gap: 16px;
+}
+
+.historyColumns {
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--border, #687178);
+  color: var(--text-muted, #a5afbd);
+  font-size: 0.75em;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.historyList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historyItem {
+  padding-block: 12px;
+  border-bottom: 1px solid var(--border, #687178);
+  font-size: 0.85em;
+  line-height: 1.55;
+}
+
+.historyItem:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.historyTitle {
+  color: var(--text, #e9edf2);
+  font-weight: 400;
+}
+
+.historyStatus {
+  text-transform: uppercase;
+}
+
+.statusCompleted {
+  color: var(--success, #98db72);
+}
+
+.statusFailed {
+  color: var(--error, #ff8a9a);
+}
+
+.statusCancelled {
+  color: var(--warning, #ebcb8b);
+}
+
+.fileName {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text, #e9edf2);
+}
+
+.timestamp {
+  color: var(--text-muted, #a5afbd);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.aboutPanel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding-block: 12px;
+  border-top: 1px solid var(--border, #687178);
+  font-size: 0.75em;
+  line-height: 1.5;
+}
+
+.aboutTitle {
+  color: var(--accent, #c8a5e8);
+}
+
+.aboutDescription {
+  color: var(--text-muted, #a5afbd);
+}
+
+.assetCredit {
+  flex-basis: 100%;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.assetCredit a {
+  display: inline-block;
+  min-height: 44px;
+  padding-block: 10px;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.languageOption:has(.nativeControl:focus-visible),
+.motionOption:has(.nativeControl:focus-visible),
+.select:focus-visible,
+.clearButton:focus-visible {
+  outline: 2px solid var(--primary, #6ed9eb);
+  outline-offset: 4px;
+}
+
+@media (max-width: 840px) {
+  .screen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .historyColumns {
+    display: none;
+  }
+
+  .historyItem {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 12px;
+  }
+
+  .historyTitle {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .historyStatus {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .fileName,
+  .timestamp {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .screen {
+    padding: 14px 12px 24px;
+    gap: 14px;
+  }
+
+  .panel {
+    gap: 16px;
+  }
+
+  .languageOptions {
+    gap: 8px 22px;
+  }
+
+  .settingDescription,
+  .securityList dd,
+  .pageHeader p {
+    font-size: 0.85em;
+  }
+
+  .clearButton {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 700px) {
+  .screen { gap: 20px; padding: 16px 12px 24px; }
+  .pageHeader { padding-inline: 2px; }
+  .pageHeader h1 { font-size: 1.12em; font-weight: 600; }
+  .pageHeader p { font-size: .82em; }
+  .panel:global(.app-panel) { gap: 18px; padding: 22px 14px 18px; background: rgb(4 9 13 / 90%); }
+  .languageOptions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .languageOption { min-height: 50px; padding: 8px; border: 1px solid var(--border); }
+  .languageOption:has(input:checked) { border-color: var(--primary); background: rgb(110 217 235 / 8%); }
+  .motionOption { min-height: 54px; padding: 10px 8px; border: 1px solid var(--border); }
+  .cleanupBlock,
+  .cleanupDivider { display: none; }
+  .securityList { gap: 14px; }
+  .securityList > div { padding-block-start: 14px; }
+  .aboutPanel { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; padding-inline: 2px; }
+  .assetCredit { width: auto; min-width: 0; align-self: stretch; flex-basis: auto; }
+  .assetCredit a { max-width: 100%; min-height: 40px; white-space: normal; }
+}
+
+/* Keep all settings sections on the desktop workspace. Each long panel is an
+   independently keyboard-scrollable region; the title and credits stay in flow. */
+@media (min-width: 961px) and (min-height: 600px) {
+  .screen {
+    flex: 1;
+    block-size: 100%;
+    min-height: 0;
+    grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 12px 16px;
+    overflow: auto;
+  }
+
+  .pageHeader { grid-row: 1; gap: 2px; }
+  .preferencesPanel { grid-column: 1; grid-row: 2 / 4; }
+  .securityPanel { grid-column: 2; grid-row: 2; }
+  .historyPanel { grid-column: 2; grid-row: 3; }
+  .aboutPanel { grid-row: 4; padding-block: 4px; gap: 0 16px; }
+  .panel:global(.app-panel) {
+    min-height: 0;
+    padding: 12px 14px;
+    gap: 12px;
+    overflow: auto;
+    scrollbar-gutter: stable;
+    scroll-padding-block: 12px;
+  }
+
+  /* A legend outside a scrolling panel would be clipped. Keep these headings
+     inside their frames, without the shared negative top margin. */
+  .panel:global(.app-panel) > :global(.section-header):first-child { margin: 0; }
+  .panel :global(.section-header__title) { padding: 0; }
+  .panel :global(.section-header__subtitle) { margin-block-start: 4px; }
+  .settingBlock { gap: 8px; }
+  .securityList { gap: 12px; }
+  .securityList > div { padding-block-start: 10px; }
+  .historyColumns, .historyItem {
+    grid-template-columns: minmax(6ch, .8fr) minmax(0, 1.2fr) minmax(7ch, .8fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+  .historyItem { padding-block: 8px; }
+  .historyStatus, .historyTitle { min-width: 0; overflow-wrap: anywhere; }
+  .panel:focus-visible { outline-offset: -3px; }
+}

@@ -1,0 +1,642 @@
+.screen {
+  --console-gap: 18px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(17rem, 0.72fr) minmax(0, 1.28fr);
+  gap: var(--console-gap);
+  align-items: stretch;
+}
+
+.workspace > div,
+.inspector,
+.entriesPanel {
+  min-width: 0;
+}
+
+.inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 100%;
+}
+
+.frame {
+  min-width: 0;
+  margin: 0;
+  padding: 14px 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+}
+
+.frame legend {
+  max-width: 100%;
+  padding: 0 0.55em;
+  color: var(--primary);
+  font-size: 1em;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.inspectionFrame {
+  flex: 1;
+}
+
+.fieldLabel,
+.fileName,
+.fileSize {
+  margin: 6px 0 12px;
+}
+
+.fileName {
+  overflow-wrap: anywhere;
+}
+
+.fileSize {
+  text-align: start;
+}
+
+.fileActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-block: 14px 10px;
+}
+
+.textButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--primary);
+  font: inherit;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+}
+
+.textButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.textButton:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.hint,
+.limit {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: 0.8em;
+  line-height: 1.6;
+}
+
+.limit {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.details {
+  display: grid;
+  gap: 16px;
+  margin: 6px 0 22px;
+}
+
+.details > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 12px;
+  align-items: baseline;
+}
+
+.details dt {
+  color: var(--text-muted);
+}
+
+.details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.verified {
+  margin: 14px 0;
+  color: var(--success);
+}
+
+.unlockRow {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.entriesPanel,
+.manifestFrame {
+  display: flex;
+  flex-direction: column;
+}
+
+.manifestFrame {
+  flex: 1;
+  padding-inline: 10px;
+}
+
+.entryTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+  margin: 4px 0 16px;
+}
+
+.entryTools .textButton {
+  font-size: 0.8em;
+}
+
+.searchBox {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.searchBox input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--background);
+  color: var(--text);
+}
+
+.searchBox input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.tableViewport {
+  /* Keep absolute accessibility labels inside this scroll container. */
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 18rem;
+  max-height: 30rem;
+  overflow: auto;
+}
+
+.tableViewport:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.entryTable {
+  width: 100%;
+  min-width: 31rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: start;
+}
+
+.entryTable th {
+  padding: 10px 8px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.85em;
+  font-weight: 400;
+  text-align: start;
+  text-transform: uppercase;
+}
+
+.entryTable td {
+  padding: 5px 8px;
+  vertical-align: middle;
+}
+
+.selectionColumn {
+  width: 3.1rem;
+}
+
+.typeColumn {
+  width: 4.8rem;
+}
+
+.sizeColumn {
+  width: 6.5rem;
+}
+
+.previewColumn {
+  width: 8.5rem;
+}
+
+.entryRow {
+  color: var(--text);
+}
+
+.entryRow[data-selected="true"] {
+  color: var(--background);
+  background: var(--primary);
+}
+
+.entryRow[data-selected="true"] .textButton {
+  color: inherit;
+}
+
+.entryRow[data-selected="true"] .textButton:focus-visible {
+  outline-color: var(--background);
+}
+
+.entrySelection {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin-inline: -8px;
+  cursor: pointer;
+}
+
+.checkbox {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.checkboxMark {
+  min-width: 3ch;
+  color: inherit;
+  white-space: pre;
+}
+
+.entrySelection:has(.checkbox:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.entryRow[data-selected="true"] .entrySelection:has(.checkbox:focus-visible) {
+  outline-color: var(--background);
+}
+
+.checkbox:disabled,
+.entrySelection:has(.checkbox:disabled) {
+  cursor: not-allowed;
+}
+
+.checkbox:disabled + .checkboxMark {
+  opacity: 0.45;
+}
+
+.entryName {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.entryType,
+.entrySize,
+.entryRow .textButton {
+  font-size: 0.85em;
+}
+
+.entryType {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.entrySize {
+  white-space: nowrap;
+}
+
+.entryTable .emptyEntries {
+  padding: 40px 18px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  text-align: start;
+}
+
+.manifestSummary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+  align-items: center;
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.85em;
+}
+
+.actionBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.actionBar > div {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.actionBar p {
+  margin: 0;
+}
+
+.actionBar .hint {
+  margin-top: 8px;
+}
+
+.actionBar > button {
+  min-height: 54px;
+}
+
+.previewImage {
+  display: block;
+  max-width: min(720px, 100%);
+  max-height: min(560px, 60vh);
+  margin: auto;
+  object-fit: contain;
+  border-radius: 0;
+}
+
+.previewText {
+  max-width: 100%;
+  max-height: min(520px, 60vh);
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font: inherit;
+  line-height: 1.65;
+}
+
+/* Desktop panes consume the shell's remaining height; long contents scroll
+   inside their named regions while the action/progress strip stays in view. */
+@media (min-width: 961px) and (min-height: 600px) {
+  .screen > .workspace {
+    flex: 1 1 0%;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .workspace > div,
+  .inspector,
+  .entriesPanel,
+  .manifestFrame {
+    min-height: 0;
+  }
+
+  .inspector:global(.app-panel),
+  .entriesPanel:global(.app-panel) {
+    overflow: auto;
+    padding: 14px;
+    scroll-padding-block: 12px;
+    overscroll-behavior: contain;
+  }
+
+  .inspector:focus-visible,
+  .entriesPanel:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .inspector > .frame {
+    flex-shrink: 0;
+  }
+
+  .manifestFrame > :not(.tableViewport) {
+    flex-shrink: 0;
+  }
+
+  .tableViewport {
+    min-height: 88px;
+    max-height: none;
+    overscroll-behavior: contain;
+  }
+
+  .actionBar:global(.app-panel) {
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  .actionBar > button {
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 961px) and (min-height: 600px) and (max-height: 900px) {
+  .screen {
+    --console-gap: 12px;
+  }
+
+  .inspector {
+    gap: 12px;
+  }
+
+  .frame {
+    padding: 8px 12px 12px;
+  }
+
+  .fieldLabel,
+  .fileName,
+  .fileSize {
+    margin-block: 4px 8px;
+  }
+
+  .fileActions {
+    gap: 4px 12px;
+    margin-block: 4px;
+  }
+
+  .details {
+    gap: 8px;
+    margin-block: 4px 10px;
+  }
+
+  .limit,
+  .manifestSummary {
+    padding-top: 8px;
+  }
+
+  .verified {
+    margin-block: 8px;
+  }
+
+  .unlockRow {
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .entryTools {
+    margin-block: 0 8px;
+  }
+
+  .manifestSummary {
+    gap: 4px 12px;
+    margin-top: 8px;
+  }
+
+  .entryTable .emptyEntries {
+    padding: 20px 12px;
+  }
+}
+
+@media (hover: hover) {
+  .textButton:hover:not(:disabled) {
+    color: var(--background);
+    background: var(--primary);
+  }
+
+  .entryRow[data-selected="true"] .textButton:hover:not(:disabled) {
+    color: var(--primary);
+    background: var(--background);
+  }
+}
+
+@media (max-width: 960px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .inspector {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .inspector > :last-child:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .tableViewport {
+    min-height: 14rem;
+    max-height: 26rem;
+  }
+}
+
+@media (max-width: 580px) {
+  .workspace {
+    gap: 14px;
+  }
+
+  .inspector {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .frame {
+    padding: 12px;
+  }
+
+  .manifestFrame {
+    padding-inline: 8px;
+  }
+
+  .entryTools {
+    gap: 4px 10px;
+  }
+
+  .searchBox {
+    flex-basis: 100%;
+  }
+
+  .entryTools .textButton {
+    font-size: 0.85em;
+  }
+
+  .actionBar {
+    gap: 16px;
+  }
+
+  .actionBar > button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .details > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+
+/* On phones, only expose the next useful stage. Empty desktop inspector and
+   manifest panes are removed until a vault has actually been inspected. */
+@media (max-width: 700px) {
+  .workspace { gap: 22px; }
+  .inspector:global(.app-panel),
+  .entriesPanel:global(.app-panel) {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .inspector { display: flex; gap: 16px; }
+  .frame { padding: 14px 14px 18px; background: rgb(4 9 13 / 90%); }
+  .inspector > .frame:first-child legend::before { content: "01 / "; color: var(--accent); }
+  .inspectionFrame legend::before { content: "02 / "; color: var(--accent); }
+  .inspectionFrame[data-empty="true"] { display: none; }
+  .entriesPanel[data-ready="false"] { display: none; }
+
+  .fileActions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .fileActions .textButton {
+    width: 100%;
+    min-height: 50px;
+    border: 1px solid var(--primary);
+    background: rgb(110 217 235 / 7%);
+  }
+  .fileActions > :only-child { grid-column: 1 / -1; }
+
+  .manifestFrame { padding: 14px; }
+  .manifestFrame legend::before { content: "03 / "; color: var(--accent); }
+  .entryTools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .searchBox { grid-column: 1 / -1; }
+  .entryTools .textButton { min-height: 46px; border: 1px solid var(--border); }
+
+  .tableViewport { min-height: 0; max-height: none; overflow: visible; }
+  .entryTable { display: block; min-width: 0; }
+  .entryTable thead { display: none; }
+  .entryTable tbody { display: grid; gap: 8px; }
+  .entryTable tbody tr {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 3px 10px;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid var(--border);
+  }
+  .entryTable tbody td { display: block; min-width: 0; padding: 0; }
+  .entryTable tbody td:nth-child(1) { grid-column: 1; grid-row: 1 / 3; }
+  .entryTable tbody td:nth-child(2) { grid-column: 2 / -1; grid-row: 1; align-self: center; }
+  .entryTable tbody td:nth-child(3) { grid-column: 2; grid-row: 2; }
+  .entryTable tbody td:nth-child(4) { grid-column: 3; grid-row: 2; }
+  .entryTable tbody td:nth-child(5) { grid-column: 2 / -1; grid-row: 3; }
+  .entryTable tbody td[data-label]::before { content: attr(data-label) ": "; color: var(--accent); font-size: .82em; }
+  .entryName { white-space: normal; overflow-wrap: anywhere; }
+  .entryRow .textButton { width: 100%; border: 1px solid currentColor; }
+  .entryTable .emptyEntries { grid-column: 1 / -1; padding: 24px 8px; }
+  .manifestSummary { align-items: flex-start; flex-direction: column; }
+  .actionBar:global(.app-panel) { align-items: stretch; padding: 16px 14px; }
+  .actionBar > div { flex-basis: auto; }
+  .actionBar p { color: var(--text-muted); font-size: .82em; line-height: 1.55; }
+  .actionBar > button { width: 100%; }
+}

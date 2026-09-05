@@ -1,0 +1,830 @@
+.workspaceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 37.3fr) minmax(0, 62.7fr);
+  gap: 18px;
+  min-height: 0;
+}
+
+.configPanel:global(.app-panel) {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 28px;
+  padding: 14px 2px 18px;
+  padding-inline-end: 14px;
+}
+
+.coverFieldset,
+.protectionFieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 12px 20px 20px;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: var(--background);
+}
+
+.coverFieldset {
+  min-block-size: 280px;
+}
+
+.protectionFieldset {
+  flex: 1;
+}
+
+.coverFieldset legend,
+.protectionFieldset legend {
+  padding-inline: 10px;
+  color: var(--secondary);
+  font-size: 1.05em;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.fieldLabel {
+  margin: 0;
+}
+
+.coverTypes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-block: 0 16px;
+}
+
+.coverType,
+.protectionToggle {
+  display: inline-flex;
+  min-block-size: 44px;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.selectionMark {
+  min-inline-size: 3ch;
+  flex: 0 0 auto;
+  white-space: pre;
+}
+
+.coverType:has(input:focus-visible),
+.protectionToggle:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.coverType:has(input:disabled),
+.protectionToggle:has(input:disabled) {
+  cursor: not-allowed;
+}
+
+.selectedCover {
+  padding-block-start: 18px;
+  border-block-start: 1px solid var(--border);
+}
+
+.coverFileRow {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-start: 8px;
+}
+
+.coverName {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.coverSize {
+  display: inline-block;
+  margin-block-start: 6px;
+}
+
+button.changeCover,
+button.addFiles {
+  display: inline-flex;
+  min-height: 44px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--secondary);
+  box-shadow: none;
+  font-weight: 400;
+}
+
+.changeCover:hover:not(:disabled),
+.addFiles:hover:not(:disabled) {
+  color: var(--primary-hover);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.securityFields {
+  display: grid;
+  gap: 14px;
+  margin-block-start: 8px;
+}
+
+.passwordInput {
+  position: relative;
+  display: block;
+}
+
+.passwordInput input {
+  width: 100%;
+  padding-inline-end: 48px;
+}
+
+.passwordInput :global(.input-icon-button) {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 6px;
+  transform: translateY(-50%);
+}
+
+.passwordFeedback {
+  display: flex;
+  min-block-size: 1.45em;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65em;
+  font-size: 1em;
+}
+
+.passwordFeedback :global(.password-strength) {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 0;
+  margin: 0;
+  font-size: inherit;
+}
+
+.passwordFeedback :global(.password-strength__track) {
+  display: none;
+}
+
+.passwordFeedback :global(.password-strength__label) {
+  font-size: inherit;
+}
+
+.feedbackSeparator {
+  color: var(--success);
+}
+
+.passwordMatch {
+  color: var(--success);
+}
+
+.passwordMismatch {
+  color: var(--error);
+}
+
+.warningCopy {
+  margin-block: 20px 0;
+  color: var(--warning);
+  font-size: 0.9em;
+  line-height: 1.6;
+}
+
+.manifestPane {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.filesPanel:global(.app-panel) {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  padding: 26px 12px 10px;
+}
+
+.filesFrame {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 10px 12px;
+  border: 1px solid var(--border-strong);
+}
+
+.filesFrame > :global(.section-header):first-child {
+  flex: 0 0 auto;
+  align-items: center;
+  margin-block: -18px 22px;
+}
+
+.fileActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fileActions .utilityAction {
+  width: 32px;
+  min-width: 32px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 21px;
+}
+
+.manifestScroll {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  scrollbar-color: var(--border) var(--background);
+}
+
+.manifest {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: start;
+}
+
+.nameColumn {
+  width: 46%;
+}
+
+.typeColumn {
+  width: 19%;
+}
+
+.sizeColumn {
+  width: 21%;
+}
+
+.removeColumn {
+  width: 14%;
+}
+
+.manifest thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--background);
+}
+
+.manifest thead th {
+  height: 48px;
+  padding: 8px 16px 12px;
+  border-block-end: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.9em;
+  font-weight: 400;
+  text-align: start;
+  text-transform: uppercase;
+}
+
+.manifest tbody th,
+.manifest tbody td {
+  height: 48px;
+  padding: 0 16px;
+  font-weight: 400;
+  text-align: start;
+}
+
+.manifest tbody th {
+  padding: 0;
+}
+
+.manifest tbody td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.manifest tr[data-active="true"] > th,
+.manifest tr[data-active="true"] > td {
+  background: var(--primary);
+  color: var(--background);
+}
+
+.sourceButton {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+}
+
+.sourceButton bdi {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileSize {
+  font-variant-numeric: tabular-nums;
+}
+
+.sourceButton:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.manifest .removeCell {
+  padding: 0 6px;
+  overflow: visible;
+  text-align: center;
+}
+
+.removeSource {
+  display: inline-flex;
+  min-width: 54px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.removeSource svg {
+  width: 18px;
+  height: 18px;
+}
+
+.manifest tr[data-active="true"] button:focus-visible {
+  outline: 2px solid var(--background);
+  outline-offset: -3px;
+}
+
+.emptyDrop {
+  display: flex;
+  width: 100%;
+  min-height: 180px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: start;
+}
+
+.emptyDrop span:last-child {
+  color: var(--text-muted);
+  font-size: 0.9em;
+}
+
+.filesFrame > :global(nav) {
+  flex: 0 0 auto;
+  margin-block: 12px;
+  font-size: 0.85em;
+}
+
+.manifestFooter {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+  padding-block-start: 15px;
+  border-block-start: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.9em;
+}
+
+.actionStrip {
+  display: flex;
+  min-width: 0;
+  min-height: 114px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  background: var(--background);
+}
+
+.actionStrip p {
+  margin: 0;
+}
+
+.actionStrip :global(.primary-button) {
+  min-width: min(360px, 100%);
+  min-height: 56px;
+  flex: 0 0 auto;
+  gap: 1ch;
+  font-size: 1.05em;
+}
+
+.reviewList {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.reviewList div {
+  display: grid;
+  grid-template-columns: minmax(100px, 0.7fr) minmax(0, 1.3fr);
+  gap: 14px;
+  padding: 12px 0;
+  border-block-end: 1px solid var(--border);
+}
+
+.reviewList div:last-child {
+  border-block-end: 0;
+}
+
+.reviewList dt {
+  color: var(--text-muted);
+}
+
+.reviewList dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+  .configPanel:global(.app-panel) {
+    gap: 20px;
+    padding-inline: 2px;
+  }
+
+  .coverFieldset,
+  .protectionFieldset {
+    padding-inline: 14px;
+  }
+
+  .coverTypes {
+    column-gap: 14px;
+  }
+
+  .filesPanel:global(.app-panel) {
+    padding-inline: 14px;
+  }
+
+  .manifest tbody td,
+  .manifest thead th {
+    padding-inline: 10px;
+  }
+
+  .sourceButton {
+    padding-inline: 10px;
+  }
+
+  .actionStrip {
+    padding-inline: 20px;
+  }
+
+  .actionStrip :global(.primary-button) {
+    min-width: 280px;
+  }
+}
+
+@media (max-width: 960px) {
+  .workspaceGrid {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    block-size: auto;
+    gap: 20px;
+  }
+
+  .configPanel:global(.app-panel) {
+    gap: 22px;
+    padding: 14px 2px 18px;
+  }
+
+  .coverFieldset {
+    min-block-size: 250px;
+  }
+
+  .protectionFieldset {
+    padding-block-end: 18px;
+  }
+
+  .manifestPane {
+    min-height: 400px;
+    block-size: min(540px, 68svh);
+  }
+
+  .actionStrip {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .actionStrip :global(.primary-button) {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .fileActions .utilityAction {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 961px) and (min-height: 600px) {
+  .workspaceGrid {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .configPanel:global(.app-panel) {
+    min-height: 0;
+    gap: 12px;
+    padding: 12px;
+    overflow: auto;
+    scrollbar-gutter: stable;
+    scroll-padding-block: 12px;
+  }
+
+  .coverFieldset, .protectionFieldset {
+    flex: 0 0 auto;
+    min-block-size: 0;
+    padding: 6px 12px 12px;
+  }
+
+  .coverTypes { gap: 4px 12px; margin-block-end: 4px; }
+  .selectedCover { padding-block-start: 8px; }
+  .coverFileRow { margin-block-start: 0; }
+  .coverSize { margin-block-start: 0; font-size: .85em; }
+  .securityFields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-block-start: 4px; }
+  .securityFields :global(.field) > span:first-child { font-size: .9em; }
+  .passwordFeedback { grid-column: 1 / -1; font-size: .85em; }
+  .warningCopy { margin-block-start: 8px; }
+  .filesPanel:global(.app-panel) { padding: 22px 10px 10px; overflow: auto; scroll-padding-block: 12px; }
+  .manifestScroll { min-height: 88px; }
+  .filesFrame { padding-inline: 8px; padding-block-end: 8px; }
+  .filesFrame > :global(.section-header):first-child { margin-block-end: 8px; }
+  .manifestFooter { gap: 4px 12px; padding-block-start: 8px; font-size: .8em; }
+  .filesFrame > :global(nav) { margin-block: 6px; }
+  .actionStrip { flex: 0 0 auto; min-height: 0; gap: 16px; padding: 12px 16px; }
+  .actionStrip :global(.primary-button) { min-width: min(300px, 100%); min-height: 44px; font-size: 1em; }
+  .configPanel:focus-visible, .filesPanel:focus-visible, .manifestScroll:focus-visible { outline-offset: -3px; }
+}
+
+/* In a very short desktop window, do not trap forms in tiny scroll panes. */
+@media (min-width: 961px) and (max-height: 599px) {
+  .workspaceGrid { align-items: start; }
+  .manifestPane { block-size: 540px; }
+}
+
+@media (max-width: 460px) {
+  .coverTypes {
+    gap: 14px 16px;
+  }
+
+  .coverType {
+    gap: 6px;
+  }
+
+  .coverFieldset,
+  .protectionFieldset {
+    padding-inline: 12px;
+  }
+
+  .coverFileRow {
+    flex-wrap: wrap;
+  }
+
+  .coverName {
+    max-width: 100%;
+  }
+
+  .filesPanel:global(.app-panel) {
+    padding-inline: 8px;
+  }
+
+  .fileActions {
+    gap: 0;
+  }
+
+  .fileActions .utilityAction {
+    font-size: 18px;
+  }
+
+  button.addFiles {
+    gap: 5px;
+    padding-inline: 4px;
+  }
+
+  .filesFrame > :global(.section-header):first-child {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  .manifest {
+    font-size: 0.85em;
+  }
+
+  .nameColumn {
+    width: auto;
+  }
+
+  .typeColumn {
+    width: calc(5ch + 12px);
+  }
+
+  .sizeColumn {
+    width: calc(8ch + 12px);
+  }
+
+  .removeColumn {
+    width: 44px;
+  }
+
+  .manifest tbody td,
+  .manifest thead th,
+  .sourceButton {
+    padding-inline: 6px;
+  }
+
+  .manifest .removeCell {
+    padding-inline: 0;
+  }
+
+  .removeSource {
+    width: 44px;
+    min-width: 44px;
+    padding-inline: 2px;
+    gap: 1px;
+  }
+
+  .manifestFooter {
+    padding-inline: 6px;
+    font-size: 0.85em;
+  }
+
+  .reviewList div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+/* Phone layout follows the task in four readable stages instead of shrinking
+   the desktop panes and table into a narrow column. */
+@media (max-width: 700px) {
+  .configPanel:global(.app-panel) {
+    gap: 22px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .coverFieldset,
+  .protectionFieldset {
+    min-block-size: 0;
+    padding: 14px 14px 18px;
+    background: rgb(4 9 13 / 90%);
+  }
+
+  .coverFieldset legend,
+  .protectionFieldset legend {
+    font-weight: 600;
+  }
+
+  .coverFieldset legend::before { content: "01 / "; color: var(--accent); }
+  .protectionFieldset legend::before { content: "02 / "; color: var(--accent); }
+
+  .coverTypes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-block: 8px 16px;
+  }
+
+  .coverType {
+    min-width: 0;
+    min-block-size: 52px;
+    gap: 6px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    background: rgb(17 28 35 / 56%);
+  }
+
+  .coverType:has(input:checked) {
+    border-color: var(--primary);
+    background: rgb(110 217 235 / 11%);
+    color: var(--primary);
+  }
+
+  .selectedCover { padding-block-start: 14px; }
+  .coverFileRow { align-items: stretch; flex-direction: column; gap: 8px; }
+  .coverName { padding: 8px 0 2px; white-space: normal; overflow-wrap: anywhere; }
+  button.changeCover {
+    width: 100%;
+    min-height: 50px;
+    border: 1px solid var(--primary);
+    background: rgb(110 217 235 / 7%);
+  }
+
+  .protectionToggle {
+    width: 100%;
+    min-height: 52px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+  }
+
+  .protectionToggle:has(input:checked) {
+    border-color: var(--primary);
+    background: rgb(110 217 235 / 8%);
+  }
+
+  .securityFields { gap: 16px; margin-block-start: 14px; }
+  .manifestPane { min-height: 0; block-size: auto; }
+
+  .filesPanel:global(.app-panel) {
+    padding: 24px 0 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .filesFrame {
+    min-height: 0;
+    padding: 0 12px 12px;
+    background: rgb(4 9 13 / 90%);
+  }
+
+  .filesFrame > :global(.section-header):first-child {
+    align-items: stretch;
+    margin-block: -18px 14px;
+  }
+
+  .filesFrame :global(.section-header__title)::before { content: "03 / "; color: var(--accent); }
+  .filesFrame :global(.section-header__action) { width: 100%; padding: 0; background: transparent; }
+  .fileActions { display: grid; grid-template-columns: minmax(0, 1fr) 44px 44px; gap: 6px; width: 100%; }
+  button.addFiles { min-height: 46px; border: 1px solid var(--primary); }
+
+  .manifestScroll {
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: 54svh;
+  }
+
+  .emptyDrop { min-height: 138px; padding: 22px 10px; }
+  .manifest { display: block; font-size: .9em; }
+  .manifest colgroup,
+  .manifest thead { display: none; }
+  .manifest tbody { display: grid; gap: 8px; }
+
+  .manifest tbody tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px 12px;
+    min-width: 0;
+    padding: 4px 50px 8px 8px;
+    border: 1px solid var(--border);
+  }
+
+  .manifest tbody th,
+  .manifest tbody td { display: block; height: auto; min-width: 0; padding: 0; }
+  .manifest tbody th { grid-column: 1 / -1; }
+  .sourceButton { min-height: 44px; padding: 8px 0; }
+  .sourceButton bdi { white-space: normal; overflow-wrap: anywhere; }
+  .manifest tbody td:not(.removeCell) { color: var(--text-muted); font-size: .86em; }
+  .manifest tbody td:not(.removeCell)::before {
+    content: attr(data-label) ": ";
+    color: var(--accent);
+  }
+
+  .manifest .removeCell {
+    position: absolute;
+    inset-block-start: 5px;
+    inset-inline-end: 3px;
+  }
+
+  .manifestFooter { align-items: flex-start; flex-direction: column; padding: 12px 4px 0; }
+  .actionStrip { min-height: 0; align-items: stretch; padding: 16px 14px; }
+  .actionStrip p { color: var(--text-muted); font-size: .82em; line-height: 1.55; }
+  .actionStrip :global(.inline-actions) { display: grid; width: 100%; }
+  .actionStrip :global(.primary-button)::before { content: "04 / "; color: rgb(4 9 13 / 70%); }
+}

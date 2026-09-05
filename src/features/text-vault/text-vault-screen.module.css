@@ -1,0 +1,486 @@
+.screen {
+  min-width: 0;
+}
+
+.modeBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.modeLabel {
+  margin-inline-end: 4px;
+  color: var(--text-muted);
+}
+
+.segment,
+.segmentActive,
+.textButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--primary);
+  font: inherit;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.segmentActive {
+  color: var(--background);
+  background: var(--primary);
+}
+
+.segment:disabled,
+.segmentActive:disabled,
+.textButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.segment:focus-visible,
+.segmentActive:focus-visible,
+.textButton:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.modeHint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.8em;
+  line-height: 1.6;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.editorPanel,
+.outputPanel {
+  min-width: 0;
+}
+
+.editorPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.frame,
+.outputFrame {
+  min-width: 0;
+  margin: 0;
+  padding: 12px 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+}
+
+.frame legend,
+.outputFrame legend {
+  max-width: 100%;
+  padding: 0 0.55em;
+  color: var(--primary);
+  text-transform: uppercase;
+}
+
+.frame h2,
+.outputFrame h2 {
+  margin: 0;
+  font: inherit;
+  font-weight: 400;
+}
+
+.bufferToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-height: 44px;
+}
+
+.bufferActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.bufferToolbar .textButton,
+.bufferLabel,
+.bufferState {
+  font-size: 0.85em;
+}
+
+.bufferLabel,
+.bufferState {
+  color: var(--text-muted);
+}
+
+.message {
+  display: block;
+  width: 100%;
+  min-height: 12rem;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--background);
+  resize: vertical;
+  font: inherit;
+  line-height: 1.65;
+}
+
+.limit {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  font-size: 0.75em;
+  line-height: 1.65;
+}
+
+.passwordGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.passwordGrid:has(> :only-child) {
+  grid-template-columns: 1fr;
+}
+
+.outputPanel,
+.outputFrame {
+  display: flex;
+  flex-direction: column;
+}
+
+.outputFrame {
+  flex: 1;
+}
+
+.output {
+  flex: 1;
+  min-height: 18rem;
+  max-height: 30rem;
+  margin: 12px 0 0;
+  padding: 14px 0;
+  overflow: auto;
+  border-top: 1px solid var(--border);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font: inherit;
+  line-height: 1.75;
+}
+
+.output:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+.emptyOutput {
+  flex: 1;
+  min-height: 18rem;
+  margin-top: 12px;
+  padding-block: 26px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+.emptyOutput p {
+  margin: 0 0 16px;
+}
+
+.emptyOutput p + p {
+  font-size: 0.85em;
+}
+
+.outputHint {
+  margin: 20px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.75em;
+  line-height: 1.65;
+}
+
+.actionBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.actionBar p {
+  flex: 1 1 20rem;
+  margin: 0;
+  line-height: 1.65;
+}
+
+.actionBar > button {
+  min-width: 15rem;
+  min-height: 54px;
+}
+
+.actionBar:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -3px;
+}
+
+/* Keep desktop controls and processing inside the available workspace height.
+   Small/zoomed viewports retain the natural document flow below. */
+@media (min-width: 961px) and (min-height: 600px) {
+  .screen > .workspace {
+    flex: 1 1 0%;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .editorPanel,
+  .outputPanel,
+  .outputFrame {
+    min-height: 0;
+  }
+
+  .editorPanel:global(.app-panel),
+  .outputPanel:global(.app-panel) {
+    padding: 14px;
+    overflow: auto;
+    scroll-padding-block: 12px;
+    overscroll-behavior: contain;
+  }
+
+  .editorPanel:focus-visible,
+  .outputPanel:focus-visible,
+  .output:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .editorPanel > .frame {
+    flex-shrink: 0;
+  }
+
+  .editorPanel > .inputFrame {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+
+  .inputFrame > :not(.message),
+  .outputFrame > .bufferToolbar,
+  .outputHint {
+    flex-shrink: 0;
+  }
+
+  .message {
+    flex: 1 0 auto;
+    min-height: 96px;
+    height: clamp(96px, 14dvh, 200px);
+    max-height: min(28dvh, 320px);
+  }
+
+  .output {
+    min-height: 80px;
+    max-height: none;
+    overscroll-behavior: contain;
+  }
+
+  .emptyOutput {
+    flex: 1 0 auto;
+    min-height: 0;
+    padding-block: 12px;
+  }
+
+  .outputHint {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+
+  .actionBar:global(.app-panel) {
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  .actionBar > button {
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 961px) and (min-height: 600px) and (max-height: 900px) {
+  .workspace,
+  .editorPanel {
+    gap: 12px;
+  }
+
+  .modeBar {
+    gap: 6px 16px;
+  }
+
+  .frame,
+  .outputFrame {
+    padding: 8px 12px 12px;
+  }
+
+  .message {
+    margin-top: 6px;
+    padding: 8px;
+  }
+
+  .limit {
+    margin-top: 6px;
+  }
+
+  .passwordGrid {
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .output,
+  .emptyOutput {
+    margin-top: 6px;
+    padding-block: 8px;
+  }
+
+  .outputHint {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+}
+
+@media (hover: hover) {
+  .segment:hover:not(:disabled),
+  .textButton:hover:not(:disabled) {
+    color: var(--background);
+    background: var(--primary);
+  }
+
+  .segmentActive:hover:not(:disabled) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+@media (max-width: 960px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .output,
+  .emptyOutput {
+    min-height: 12rem;
+    max-height: 24rem;
+  }
+}
+
+@media (max-width: 580px) {
+  .modeBar {
+    gap: 8px;
+  }
+
+  .workspace {
+    gap: 14px;
+  }
+
+  .editorPanel {
+    gap: 18px;
+  }
+
+  .frame,
+  .outputFrame {
+    padding: 12px;
+  }
+
+  .passwordGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .bufferToolbar {
+    align-items: start;
+  }
+
+  .bufferActions {
+    margin-inline-start: auto;
+  }
+
+  .actionBar > button {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* The primary action follows the editor on phones; output moves below it so a
+   user never has to cross an empty desktop result pane to start processing. */
+@media (max-width: 700px) {
+  .modeBar {
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    background: rgb(4 9 13 / 88%);
+  }
+
+  .segmented { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  .modeLabel { grid-column: 1 / -1; margin: 0; font-size: .82em; }
+  .segment,
+  .segmentActive { width: 100%; min-height: 50px; border: 1px solid var(--border); }
+  .modeHint { font-size: .82em; }
+
+  .workspace { display: contents; }
+  .editorPanel:global(.app-panel),
+  .outputPanel:global(.app-panel) {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .editorPanel { gap: 18px; }
+  .frame,
+  .outputFrame { padding: 14px; background: rgb(4 9 13 / 90%); }
+  .inputFrame legend,
+  .editorPanel > .frame:nth-of-type(2) legend,
+  .outputFrame legend {
+    display: inline-flex;
+    max-width: calc(100% - 8px);
+    align-items: baseline;
+    gap: .45em;
+  }
+  .inputFrame legend h2,
+  .editorPanel > .frame:nth-of-type(2) legend h2,
+  .outputFrame legend h2 { display: inline; min-width: 0; }
+  .inputFrame legend::before { content: "01 /"; flex: 0 0 auto; color: var(--accent); }
+  .editorPanel > .frame:nth-of-type(2) legend::before { content: "02 /"; flex: 0 0 auto; color: var(--accent); }
+  .message { min-height: 11rem; margin-block-start: 8px; }
+  .bufferToolbar { align-items: flex-start; }
+  .bufferLabel { flex: 1 1 100%; }
+  .bufferActions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .bufferActions .textButton { border: 1px solid var(--border); }
+  .passwordGrid { gap: 14px; }
+
+  .actionBar { order: 2; align-items: stretch; flex-direction: column; padding: 16px 14px; }
+  .actionBar p { flex-basis: auto; color: var(--text-muted); font-size: .82em; }
+  .actionBar > button { width: 100%; min-width: 0; }
+  .actionBar > button::before { content: "03 / "; color: rgb(4 9 13 / 70%); }
+  .outputPanel { order: 3; }
+  .outputFrame legend::before { content: "04 /"; flex: 0 0 auto; color: var(--accent); }
+  .output,
+  .emptyOutput { min-height: 8rem; max-height: 22rem; }
+  .emptyOutput { padding-block: 18px 8px; }
+}

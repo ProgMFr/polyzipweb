@@ -1,0 +1,253 @@
+.screen {
+  width: min(100%, 1240px);
+  margin-inline: auto;
+  justify-content: center;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.75fr);
+  border: 1px solid var(--border-strong);
+  background: rgb(4 9 13 / 86%);
+}
+
+.heroCopy {
+  min-width: 0;
+  padding: clamp(24px, 4vw, 52px);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--primary);
+  font-size: 0.75em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(1.7em, 3.4vw, 2.8em);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.summary {
+  max-width: 68ch;
+  margin: 18px 0 0;
+  color: var(--text-muted);
+  font-size: 0.9em;
+  line-height: 1.7;
+}
+
+.primaryActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-block-start: 28px;
+}
+
+.primaryActions a {
+  min-width: 180px;
+}
+
+.facts {
+  min-width: 0;
+  padding: clamp(22px, 3vw, 38px);
+  border-inline-start: 1px solid var(--border);
+  background: rgb(17 28 35 / 72%);
+}
+
+.facts h2,
+.workflow > h2,
+.textRoute h2 {
+  margin: 0;
+  color: var(--primary);
+  font-size: 0.9em;
+  font-weight: 400;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.facts ul {
+  display: grid;
+  gap: 18px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 11px;
+  color: var(--text-muted);
+  font-size: 0.78em;
+  line-height: 1.55;
+}
+
+.factMark {
+  color: var(--success);
+  direction: ltr;
+}
+
+.workflow {
+  padding: 20px 0 0;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 14px 0 0;
+  padding: 0;
+  border-block: 1px solid var(--border);
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+  padding: 20px;
+}
+
+.steps li + li {
+  border-inline-start: 1px solid var(--border);
+}
+
+.stepNumber {
+  color: var(--accent);
+  font-size: 0.8em;
+}
+
+.steps h3 {
+  margin: 0;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+.steps p,
+.textRoute p {
+  margin: 7px 0 0;
+  color: var(--text-muted);
+  font-size: 0.76em;
+  line-height: 1.6;
+}
+
+.textRoute {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  background: rgb(4 9 13 / 78%);
+}
+
+.textRoute > div {
+  min-width: 0;
+}
+
+.textRoute a {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 900px) {
+  .screen {
+    justify-content: flex-start;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facts {
+    border-block-start: 1px solid var(--border);
+    border-inline-start: 0;
+  }
+
+  .facts ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps li + li {
+    border-block-start: 1px solid var(--border);
+    border-inline-start: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .heroCopy,
+  .facts {
+    padding: 22px 18px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.55em, 8vw, 2.05em);
+  }
+
+  .summary {
+    font-size: 0.86em;
+  }
+
+  .primaryActions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-block-start: 22px;
+  }
+
+  .primaryActions a {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .facts ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .workflow {
+    padding-block-start: 4px;
+  }
+
+  .steps li {
+    padding: 17px 4px;
+  }
+
+  .textRoute {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 18px;
+  }
+
+  .textRoute a {
+    width: 100%;
+  }
+}
+
+@media (min-width: 961px) and (min-height: 600px) {
+  .screen {
+    overflow: auto;
+  }
+
+  .heroCopy {
+    padding-block: clamp(22px, 4dvh, 44px);
+  }
+
+  .facts {
+    padding-block: clamp(20px, 3dvh, 34px);
+  }
+
+  .steps li {
+    padding-block: clamp(13px, 2dvh, 20px);
+  }
+}

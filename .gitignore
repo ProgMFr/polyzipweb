@@ -1,0 +1,29 @@
+# dependencies
+/node_modules
+/.npm-cache
+
+# Next.js
+/.next
+/out
+
+# generated notes, documentation, and AI tooling context
+*.md
+/docs/
+/.agents/
+/.codex/
+/.openai/
+
+# tests
+/coverage
+# Regenerate the large, synthetic UI fixture with scripts/create-ui-fixtures.mjs --animation.
+/docs/verification/nightwire-inputs/animation-input.bin
+
+# local configuration
+.env*
+!.env.example
+
+# editors and OS
+.DS_Store
+Thumbs.db
+*.log
+*.tsbuildinfo

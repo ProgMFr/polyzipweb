@@ -703,7 +703,7 @@ button.addFiles {
   .protectionFieldset {
     min-block-size: 0;
     padding: 14px 14px 18px;
-    background: rgb(4 9 13 / 90%);
+    background: rgb(4 9 13 / 78%);
   }
 
   .coverFieldset legend,
@@ -770,7 +770,7 @@ button.addFiles {
   .filesFrame {
     min-height: 0;
     padding: 0 12px 12px;
-    background: rgb(4 9 13 / 90%);
+    background: rgb(4 9 13 / 78%);
   }
 
   .filesFrame > :global(.section-header):first-child {

@@ -159,10 +159,10 @@ html[data-reduce-motion="true"] .scramble-label__output { visibility: hidden; }
 .terminal-author .scramble-label__output[data-scrambling="true"] { color: var(--primary); }
 .terminal-author:hover { color: var(--primary-hover); }
 .terminal-author:hover .scramble-label__output:not([data-scrambling="true"]) { color: var(--primary-hover); }
-.workspace-content { flex: 1; min-width: 0; background: rgb(4 9 13 / 40%); }
+.workspace-content { flex: 1; min-width: 0; background: rgb(4 9 13 / 14%); }
 .screen { display: flex; flex-direction: column; width: 100%; min-width: 0; gap: 13px; margin: 0; padding: 16px 22px; }
 .screen-heading { min-width: 0; }
-.screen-heading h1 { margin: 0; font-size: 1.1em; font-weight: 400; line-height: 1.45; letter-spacing: .025em; text-transform: uppercase; }
+.screen-heading h1 { margin: 0; font-size: 1.1em; font-weight: 400; line-height: 1.45; letter-spacing: .025em; text-transform: uppercase; text-shadow: 0 1px 0 var(--background), 0 0 10px rgb(4 9 13 / 92%); }
 .screen-heading p { max-width: 85ch; margin: 5px 0 0; color: var(--text-muted); font-size: .8em; }
 .muted-copy { margin: 8px 0 0; color: var(--text-muted); font-size: .8em; line-height: 1.65; }
 .inline-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -193,7 +193,7 @@ html[data-reduce-motion="true"] .scramble-label__output { visibility: hidden; }
 .terminal-key-help kbd { color: var(--primary); }
 
 /* Shared terminal frames. Section headings interrupt the top rule. */
-.app-panel { position: relative; min-width: 0; padding: 22px 20px 20px; border: 1px solid var(--border); border-radius: 0; background: rgb(4 9 13 / 82%); }
+.app-panel { position: relative; min-width: 0; padding: 22px 20px 20px; border: 1px solid var(--border); border-radius: 0; background: rgb(4 9 13 / 72%); }
 .section-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .app-panel > .section-header:first-child { margin-block-start: -39px; margin-block-end: 20px; }
 .section-header__copy { min-width: 0; }

@@ -25,6 +25,7 @@
   font-weight: 400;
   letter-spacing: 0.035em;
   text-transform: uppercase;
+  text-shadow: 0 1px 0 var(--background), 0 0 10px rgb(4 9 13 / 92%);
 }
 
 .pageHeader p {
@@ -371,7 +372,7 @@
   .pageHeader { padding-inline: 2px; }
   .pageHeader h1 { font-size: 1.12em; font-weight: 600; }
   .pageHeader p { font-size: .82em; }
-  .panel:global(.app-panel) { gap: 18px; padding: 22px 14px 18px; background: rgb(4 9 13 / 90%); }
+  .panel:global(.app-panel) { gap: 18px; padding: 22px 14px 18px; background: rgb(4 9 13 / 78%); }
   .languageOptions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .languageOption { min-height: 50px; padding: 8px; border: 1px solid var(--border); }
   .languageOption:has(input:checked) { border-color: var(--primary); background: rgb(110 217 235 / 8%); }

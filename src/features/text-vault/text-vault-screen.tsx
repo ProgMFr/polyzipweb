@@ -18,12 +18,13 @@ import styles from "./text-vault-screen.module.css";
 
 type Mode = "hide" | "reveal";
 const OUTPUT_PREVIEW_CHARACTERS = 8_000;
+const CUSTOM_DECOY = "custom";
 
 const decoys = [
+  "Hello from PolyZip",
   "دار دور",
   "زار داوود دار ورود",
   "السلام عليكم ورحمة الله",
-  "Hello from PolyZip",
 ] as const;
 
 function CommandLabel({ children }: { children: ReactNode }) {
@@ -37,7 +38,8 @@ export function TextVaultScreen() {
   const [input, setInput] = useState("");
   const [password, setPassword] = useState("");
   const [confirmation, setConfirmation] = useState("");
-  const [decoy, setDecoy] = useState<string>(decoys[0]);
+  const [decoyPreset, setDecoyPreset] = useState<string>(decoys[0]);
+  const [customDecoy, setCustomDecoy] = useState("");
   const [passwordVisible, setPasswordVisible] = useState(false);
   const { run, cancel, busy, progress, steps, clearSteps } = useVaultOperations();
   const [output, setOutput] = useState("");
@@ -49,6 +51,7 @@ export function TextVaultScreen() {
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const editRevision = useRef(0);
   const inputCharacterLimit = mode === "hide" ? MAX_TEXT_MESSAGE_BYTES : MAX_TEXT_CARRIER_CHARACTERS;
+  const decoy = decoyPreset === CUSTOM_DECOY ? customDecoy.trim() : decoyPreset;
 
   useTerminalStatus({
     state: busy ? "working" : error ? "error" : output ? "success" : "ready",
@@ -119,6 +122,10 @@ export function TextVaultScreen() {
     }
     if (!input.trim() || !password) {
       setError(s("Enter text and a password.", "أدخل النص وكلمة المرور."));
+      return;
+    }
+    if (mode === "hide" && !decoy) {
+      setError(s("Enter custom decoy text.", "أدخل نص التمويه المخصص."));
       return;
     }
     if (mode === "hide" && password !== confirmation) {
@@ -298,16 +305,40 @@ export function TextVaultScreen() {
           <fieldset className={styles.frame}>
             <legend><h2>{s("Protection", "الحماية")}</h2></legend>
             {mode === "hide" ? (
-              <label className="field">
-                <span>{s("Visible decoy text", "نص التمويه الظاهر")}</span>
-                <select value={decoy} onChange={(event) => setDecoy(event.target.value)} disabled={busy} dir="auto">
-                  {decoys.map((value) => (
-                    <option key={value} value={value}>
-                      {value}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <div className={styles.decoyFields}>
+                <label className="field">
+                  <span>{s("Visible decoy text", "نص التمويه الظاهر")}</span>
+                  <select
+                    value={decoyPreset}
+                    onChange={(event) => setDecoyPreset(event.target.value)}
+                    disabled={busy}
+                    dir="auto"
+                  >
+                    {decoys.map((value) => (
+                      <option key={value} value={value}>
+                        {value}
+                      </option>
+                    ))}
+                    <option value={CUSTOM_DECOY}>{s("Custom decoy…", "تمويه مخصص…")}</option>
+                  </select>
+                </label>
+
+                {decoyPreset === CUSTOM_DECOY ? (
+                  <label className="field">
+                    <span>{s("Custom decoy text", "نص التمويه المخصص")}</span>
+                    <input
+                      type="text"
+                      value={customDecoy}
+                      onChange={(event) => setCustomDecoy(event.target.value)}
+                      placeholder={s("Enter the visible text", "أدخل النص الظاهر")}
+                      disabled={busy}
+                      required
+                      dir="auto"
+                      spellCheck
+                    />
+                  </label>
+                ) : null}
+              </div>
             ) : null}
 
             <div className={styles.passwordGrid}>

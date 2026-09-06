@@ -98,6 +98,39 @@ describe("Hidden text screen Worker integration", () => {
     expect(worker.revealText).not.toHaveBeenCalled();
   });
 
+  it("starts with the former last decoy and supports custom visible text", async () => {
+    worker.hideText.mockResolvedValue("custom-decoy-output");
+    await renderTextVault();
+    const decoySelect = screen.getByLabelText("Visible decoy text");
+    const options = within(decoySelect).getAllByRole("option");
+    expect(options.map((option) => option.textContent)).toEqual([
+      "Hello from PolyZip",
+      "دار دور",
+      "زار داوود دار ورود",
+      "السلام عليكم ورحمة الله",
+      "Custom decoy…",
+    ]);
+    expect(decoySelect).toHaveValue("Hello from PolyZip");
+    expect(screen.queryByLabelText("Custom decoy text")).not.toBeInTheDocument();
+
+    fireEvent.change(decoySelect, { target: { value: "custom" } });
+    const customInput = screen.getByLabelText("Custom decoy text");
+    expect(customInput).toHaveAttribute("required");
+    enterHideInputs();
+    fireEvent.click(screen.getByRole("button", { name: "Process text" }));
+    expect(await screen.findByRole("dialog", { name: "Operation failed" })).toHaveTextContent("Enter custom decoy text.");
+    expect(worker.hideText).not.toHaveBeenCalled();
+    closeFeedback();
+
+    fireEvent.change(customInput, { target: { value: "  Routine service completed.  " } });
+    fireEvent.click(screen.getByRole("button", { name: "Process text" }));
+
+    await screen.findByRole("dialog", { name: "Complete" });
+    expect(worker.hideText.mock.calls[0][0]).toMatchObject({
+      decoy: "Routine service completed.",
+    });
+  });
+
   it("keeps Arabic controls and automatic text direction in the terminal panes", async () => {
     localStorage.setItem("polyzip.locale", "ar");
     render(<WorkspaceProvider><TextVaultScreen /></WorkspaceProvider>);
@@ -146,7 +179,7 @@ describe("Hidden text screen Worker integration", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.getByText("Output ready")).toBeInTheDocument();
     expect(worker.hideText.mock.calls[0][0]).toEqual({
-      message: "private message", password: "text-password-123", decoy: "دار دور",
+      message: "private message", password: "text-password-123", decoy: "Hello from PolyZip",
     });
     expect(worker.hideText.mock.calls[0][1]?.signal).toBeInstanceOf(AbortSignal);
     expect(container.querySelector("pre")?.textContent).toHaveLength(8_000);

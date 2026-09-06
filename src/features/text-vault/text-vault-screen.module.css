@@ -154,6 +154,11 @@
   line-height: 1.65;
 }
 
+.decoyFields {
+  display: grid;
+  gap: 12px;
+}
+
 .passwordGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

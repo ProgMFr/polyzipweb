@@ -120,6 +120,11 @@ describe("Mobile task-flow layout contract", () => {
     });
     expect(responsiveRule("create", ".manifestPane", phone)["block-size"]).toBe("auto");
     expect(responsiveRule("create", ".manifest thead", phone)["display"]).toBe("none");
+    expect(responsiveRule("create", '.manifest tr[data-active="true"] > td:not(.removeCell)', phone)).toMatchObject({
+      color: "var(--background)",
+      "font-weight": "600",
+    });
+    expect(responsiveRule("create", '.manifest tr[data-active="true"] > td:not(.removeCell)::before', phone).color).toBe("var(--background)");
   });
 
   it("progressively reveals Extract and moves the text action before output", () => {

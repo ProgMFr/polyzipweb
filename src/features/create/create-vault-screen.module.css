@@ -837,6 +837,21 @@ button.addFiles {
     color: var(--accent);
   }
 
+  .manifest tr[data-active="true"] > td:not(.removeCell),
+  .manifest tr[data-active="true"] > td:not(.removeCell)::before {
+    color: var(--background);
+    font-weight: 600;
+  }
+
+  .manifest tr[data-active="true"] .sourceButton,
+  .manifest tr[data-active="true"] .removeSource {
+    color: var(--background);
+  }
+
+  .manifest tr[data-active="true"] .removeSource {
+    box-shadow: inset 0 0 0 1px rgb(4 9 13 / 48%);
+  }
+
   .manifest .removeCell {
     position: absolute;
     inset-block-start: 5px;

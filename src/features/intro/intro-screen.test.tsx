@@ -55,6 +55,7 @@ describe("PolyZip introduction", () => {
     localStorage.setItem("polyzip.locale", "ar");
     view();
     expect(await screen.findByRole("heading", { level: 1, name: "أخفِ ملفاتك على مرأى الجميع. احمِها داخل متصفحك." })).toBeInTheDocument();
+    expect(screen.getByText(/من دون رفع الملفات أو كلمة المرور إلى أي خادم/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "إنشاء خزنة" })).toHaveAttribute("href", "/create");
     expect(screen.getByText(/أرسل كلمة المرور عبر وسيلة منفصلة/)).toBeInTheDocument();
     await waitFor(() => expect(document.documentElement).toHaveAttribute("dir", "rtl"));

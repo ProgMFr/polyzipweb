@@ -20,26 +20,26 @@ describe("WorkspaceProvider", () => {
 
   afterEach(() => cleanup());
 
-  it("defaults to Arabic and synchronizes document preferences", async () => {
+  it("defaults to English and synchronizes document preferences", async () => {
     const { result } = renderHook(() => useWorkspace(), { wrapper });
 
     await waitFor(() => {
-      expect(result.current.locale).toBe("ar");
-      expect(document.documentElement.lang).toBe("ar");
-      expect(document.documentElement.dir).toBe("rtl");
+      expect(result.current.locale).toBe("en");
+      expect(document.documentElement.lang).toBe("en");
+      expect(document.documentElement.dir).toBe("ltr");
     });
 
     act(() => {
-      result.current.setLocale("en");
+      result.current.setLocale("ar");
       result.current.setReduceMotion(true);
       result.current.setCleanupSchedule("oneWeek");
     });
 
     await waitFor(() => {
-      expect(document.documentElement.lang).toBe("en");
-      expect(document.documentElement.dir).toBe("ltr");
+      expect(document.documentElement.lang).toBe("ar");
+      expect(document.documentElement.dir).toBe("rtl");
       expect(document.documentElement.dataset.reduceMotion).toBe("true");
-      expect(window.localStorage.getItem("polyzip.locale")).toBe("en");
+      expect(window.localStorage.getItem("polyzip.locale")).toBe("ar");
       expect(window.localStorage.getItem("polyzip.reduceMotion")).toBe("true");
       expect(window.localStorage.getItem("polyzip.cleanupSchedule")).toBe("oneWeek");
     });

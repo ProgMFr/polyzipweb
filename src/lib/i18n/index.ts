@@ -4,7 +4,7 @@ export type Locale = (typeof supportedLocales)[number];
 export type TextDirection = "rtl" | "ltr";
 export type TranslationValues = Record<string, string | number>;
 
-export const defaultLocale: Locale = "ar";
+export const defaultLocale: Locale = "en";
 
 const en = {
   "app.name": "PolyZip",

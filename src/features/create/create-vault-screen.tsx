@@ -250,7 +250,6 @@ export function CreateVaultScreen() {
     <main className="screen screen--wide">
       <header className="screen-heading">
         <h1>{t("create.title")}</h1>
-        <p>{t("create.description")}</p>
       </header>
 
       <div className={styles.workspaceGrid} aria-busy={busy}>

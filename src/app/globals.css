@@ -140,25 +140,25 @@ html[data-reduce-motion="true"] .scramble-label__output { visibility: hidden; }
   padding-inline-start: 22px;
   border-inline-start: 1px solid var(--border);
   font-family: var(--font-terminal, "JetBrains Mono"), "Consolas", monospace;
-  font-size: .9em;
-  font-style: italic;
-  font-weight: 600;
+  color: var(--accent);
+  font-size: .92em;
+  font-style: normal;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: .045em;
+  letter-spacing: .035em;
   white-space: nowrap;
 }
 .terminal-author::before,
 .terminal-author::after {
   color: var(--border-strong);
-  font-style: normal;
   font-weight: 400;
 }
 .terminal-author::before { content: "<"; margin-inline-end: 2px; }
 .terminal-author::after { content: "/>"; margin-inline-start: 2px; }
-.terminal-author__first { color: var(--accent); }
-.terminal-author__last { color: var(--primary); font-weight: 600; }
-.terminal-author:hover .terminal-author__first,
-.terminal-author:hover .terminal-author__last { color: var(--text); }
+.terminal-author .scramble-label__output { color: var(--accent); }
+.terminal-author .scramble-label__output[data-scrambling="true"] { color: var(--primary); }
+.terminal-author:hover { color: var(--primary-hover); }
+.terminal-author:hover .scramble-label__output:not([data-scrambling="true"]) { color: var(--primary-hover); }
 .workspace-content { flex: 1; min-width: 0; }
 .screen { display: flex; flex-direction: column; width: 100%; min-width: 0; gap: 13px; margin: 0; padding: 16px 22px; }
 .screen-heading { min-width: 0; }

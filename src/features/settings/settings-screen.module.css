@@ -303,23 +303,6 @@
   color: var(--text-muted, #a5afbd);
 }
 
-.assetCredit {
-  flex-basis: 100%;
-  min-width: 0;
-  max-width: 100%;
-  color: var(--text-muted);
-  overflow-wrap: anywhere;
-}
-
-.assetCredit a {
-  display: inline-block;
-  min-height: 44px;
-  padding-block: 10px;
-  color: var(--primary);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .languageOption:has(.nativeControl:focus-visible),
 .motionOption:has(.nativeControl:focus-visible),
 .select:focus-visible,
@@ -398,8 +381,6 @@
   .securityList { gap: 14px; }
   .securityList > div { padding-block-start: 14px; }
   .aboutPanel { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; padding-inline: 2px; }
-  .assetCredit { width: auto; min-width: 0; align-self: stretch; flex-basis: auto; }
-  .assetCredit a { max-width: 100%; min-height: 40px; white-space: normal; }
 }
 
 /* Keep all settings sections on the desktop workspace. Each long panel is an

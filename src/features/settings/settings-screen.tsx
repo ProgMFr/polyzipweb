@@ -89,7 +89,6 @@ export function SettingsScreen() {
     <main className={styles.screen} aria-labelledby="settings-title">
       <header className={styles.pageHeader}>
         <h1 id="settings-title">{t("settings.title")}</h1>
-        <p>{t("settings.description")}</p>
       </header>
 
       <AppPanel
@@ -274,12 +273,6 @@ export function SettingsScreen() {
       <footer className={styles.aboutPanel}>
         <span className={styles.aboutTitle}>{t("settings.about.version")}</span>
         <span className={styles.aboutDescription}>{t("settings.about.platform")}</span>
-        <span className={styles.assetCredit}>
-          {translate(locale, "Circuit pattern:", "نمط الدوائر:")}{" "}
-          <a href="https://heropatterns.com/" target="_blank" rel="noreferrer">Hero Patterns / Steve Schoger</a>
-          {" · "}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>
-          {" · "}{translate(locale, "recolored", "أُعيد تلوينه")}
-        </span>
       </footer>
     </main>
   );

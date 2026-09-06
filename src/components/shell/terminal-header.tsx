@@ -5,12 +5,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { useWorkspace } from "@/context/workspace-context";
+import { useScrambleText } from "@/hooks/use-scramble-text";
 import { navigationRoutes } from "./navigation-routes";
 import { ScrambleNavLink } from "./scramble-nav-link";
+
+const DEVELOPER_NAME = "Muhamed Farqad";
 
 export function TerminalHeader() {
   const pathname = usePathname();
   const { locale, setLocale, reduceMotion, t } = useWorkspace();
+  const developerName = useScrambleText(DEVELOPER_NAME, reduceMotion);
 
   return (
     <header className="terminal-header">
@@ -48,9 +52,17 @@ export function TerminalHeader() {
           className="terminal-author"
           dir="ltr"
           aria-label="Muhamed Farqad, Developer"
+          onPointerEnter={(event) => {
+            if (event.pointerType === "mouse") developerName.start();
+          }}
+          onPointerLeave={developerName.stop}
         >
-          <span className="terminal-author__first">Muhamed</span>{" "}
-          <strong className="terminal-author__last">Farqad</strong>
+          <span className="scramble-label" aria-hidden="true">
+            <span className="scramble-label__measure">{DEVELOPER_NAME}</span>
+            <span ref={developerName.outputRef} className="scramble-label__output">
+              {DEVELOPER_NAME}
+            </span>
+          </span>
         </code>
       </div>
     </header>

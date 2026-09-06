@@ -321,7 +321,6 @@ export function ExtractVaultScreen() {
     <main className={`screen screen--wide ${styles.screen}`}>
       <header className="screen-heading">
         <h1>{t("extract.title")}</h1>
-        <p>{t("extract.description")}</p>
       </header>
 
       <div className={styles.workspace}>

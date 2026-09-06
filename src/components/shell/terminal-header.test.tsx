@@ -84,6 +84,7 @@ describe("terminal header navigation", () => {
 
     expect(credit).toHaveTextContent("Muhamed Farqad");
     expect(credit).not.toHaveTextContent("Developer");
+    expect(credit.querySelector(".scramble-label__output")).toHaveTextContent("Muhamed Farqad");
   });
 
   it("changes language, pressed states, navigation labels, direction and saved preference", async () => {

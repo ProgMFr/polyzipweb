@@ -186,12 +186,6 @@ export function TextVaultScreen() {
     <main className={"screen screen--wide " + styles.screen}>
       <header className="screen-heading">
         <h1>{s("Hidden text", "النص المخفي")}</h1>
-        <p>
-          {s(
-            "Hide a short encrypted message inside normal-looking text.",
-            "أخفِ رسالة قصيرة مشفرة داخل نص يبدو عادياً.",
-          )}
-        </p>
       </header>
 
       <div className={styles.modeBar}>

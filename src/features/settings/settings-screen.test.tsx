@@ -57,6 +57,7 @@ async function renderSettings(withHistoryControls = false) {
 describe("Settings accessibility and truthful preferences", () => {
   it("keeps each desktop panel named and keyboard focusable, including a populated history", async () => {
     await renderSettings(true);
+    expect(screen.queryByText(/Hero Patterns/i)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Add test session history" }));
     for (const name of ["Preferences", "Security and privacy", "Recent operations"]) {
       const pane = screen.getByRole("region", { name });
@@ -145,7 +146,7 @@ describe("Settings accessibility and truthful preferences", () => {
     await renderSettings();
     const schedule = screen.getByRole("combobox", { name: "Temporary work-file cleanup — inactive" });
     expect(schedule).toBeDisabled();
-    expect(schedule).toHaveValue("oneWeek");
+    await waitFor(() => expect(schedule).toHaveValue("oneWeek"));
     expect(schedule).toHaveAccessibleDescription(
       "Automatic cleanup is not implemented. Your saved preference has no effect on files in this version.",
     );

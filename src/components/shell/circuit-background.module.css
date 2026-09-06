@@ -3,112 +3,95 @@
   inset: 0;
   z-index: -1;
   overflow: clip;
-  contain: layout paint;
+  contain: strict;
   pointer-events: none;
   user-select: none;
 }
 
-.background::before,
-.pulse {
-  background-image: url("/patterns/circuit-board.svg");
-  background-size: 304px 304px;
-  background-repeat: repeat;
+.board {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-.background::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.16;
+.traces,
+.signals {
+  fill: none;
+  vector-effect: non-scaling-stroke;
 }
 
-/* A small dark center follows the same coordinates as the light ring. It
-   preserves contrast for unboxed headings and copy without covering content. */
-.background::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 184px;
-  height: 184px;
-  opacity: 0;
-  transform: translate(
-    calc(var(--pointer-x, 0px) + 60px),
-    calc(var(--pointer-y, 0px) + 60px)
-  );
-  background: radial-gradient(
-    circle closest-side,
-    rgb(4 9 13 / 88%) 0 30%,
-    rgb(4 9 13 / 62%) 56%,
-    transparent 100%
-  );
+.traces path {
+  stroke: rgb(110 217 235 / 19%);
+  stroke-width: 2;
 }
 
-.background[data-pointer-active="true"]::after { opacity: 1; }
-
-/* Only these two 304px tiles animate, never a full-page layer or SVG paths. */
-.pulse {
-  position: absolute;
-  top: 304px;
-  left: 0;
-  width: 304px;
-  height: 304px;
-  opacity: 0.03;
-  animation: circuit-signal 7s ease-in-out infinite;
+.traces path:nth-child(even) {
+  stroke: rgb(217 178 244 / 13%);
 }
 
-.pulse + .pulse {
-  top: 608px;
-  left: calc(100% - 304px);
-  background-position-x: calc(304px - 100vw);
-  animation-delay: -3.5s;
+.nodes circle {
+  fill: #04090d;
+  stroke: rgb(110 217 235 / 30%);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
 }
 
-/* Reuse the first tile as a soft pointer ring. Its clear center keeps the
-   circuit highlight away from text directly under the cursor. */
-.background[data-pointer-active="true"] .pulse:first-child {
-  top: 0;
-  left: 0;
-  transform: translate(var(--pointer-x, 0px), var(--pointer-y, 0px));
-  background-position: calc(0px - var(--pointer-x, 0px)) calc(0px - var(--pointer-y, 0px));
-  mask-image: radial-gradient(
-    circle closest-side,
-    transparent 0 24%,
-    rgb(0 0 0 / 42%) 36%,
-    #000 52%,
-    rgb(0 0 0 / 68%) 68%,
-    transparent 100%
-  );
-  opacity: 0.44;
-  animation: none;
+.signals path {
+  fill: none;
+  stroke: #8be9f5;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: .012 .012 .035 .941;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+  animation: electric-current 7s linear infinite;
 }
 
-.background[data-pointer-active="true"] .pulse + .pulse {
-  visibility: hidden;
+.signals path[data-signal="2"] {
+  stroke: #d9b2f4;
+  animation-duration: 8.5s;
+  animation-delay: -4.2s;
+}
+
+.signals path[data-signal="3"] {
+  animation-duration: 9.5s;
+  animation-delay: -6.4s;
+}
+
+.signals path[data-signal="4"] {
+  stroke: #d9b2f4;
+  animation-duration: 10.5s;
+  animation-delay: -2.8s;
+}
+
+.background[data-paused="true"] .signals path,
+:global(.app-shell):has(:global(.terminal-state[data-state="working"])) .signals path {
   animation-play-state: paused;
 }
 
-.background[data-paused="true"] .pulse,
-:global(.app-shell):has(:global(.terminal-state[data-state="working"])) .pulse {
-  animation-play-state: paused;
-}
-
-@keyframes circuit-signal {
-  0%, 100% { opacity: 0.03; }
-  45%, 55% { opacity: 0.38; }
+@keyframes electric-current {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  8% { opacity: .35; }
+  35% { opacity: .92; }
+  68% { opacity: .7; }
+  92% { opacity: .3; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
 }
 
 @media (max-width: 600px) {
-  .pulse + .pulse { display: none; }
-  .background::before { opacity: 0.1; }
+  .traces path { stroke-opacity: .68; }
+  .traces path:nth-child(n + 7),
+  .nodes circle:nth-child(n + 31),
+  .signals path:nth-child(n + 3) { display: none; }
 }
 
-:global(html[data-reduce-motion="true"]) .pulse,
-:global(.app-shell[data-reduce-motion="true"]) .pulse {
+:global(html[data-reduce-motion="true"]) .signals path,
+:global(.app-shell[data-reduce-motion="true"]) .signals path {
   display: none;
   animation: none;
 }
 
 @media (prefers-reduced-motion: reduce), (update: slow) {
-  .pulse { display: none; animation: none; }
+  .signals path { display: none; animation: none; }
 }

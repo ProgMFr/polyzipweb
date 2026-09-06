@@ -159,7 +159,7 @@ html[data-reduce-motion="true"] .scramble-label__output { visibility: hidden; }
 .terminal-author .scramble-label__output[data-scrambling="true"] { color: var(--primary); }
 .terminal-author:hover { color: var(--primary-hover); }
 .terminal-author:hover .scramble-label__output:not([data-scrambling="true"]) { color: var(--primary-hover); }
-.workspace-content { flex: 1; min-width: 0; }
+.workspace-content { flex: 1; min-width: 0; background: rgb(4 9 13 / 40%); }
 .screen { display: flex; flex-direction: column; width: 100%; min-width: 0; gap: 13px; margin: 0; padding: 16px 22px; }
 .screen-heading { min-width: 0; }
 .screen-heading h1 { margin: 0; font-size: 1.1em; font-weight: 400; line-height: 1.45; letter-spacing: .025em; text-transform: uppercase; }

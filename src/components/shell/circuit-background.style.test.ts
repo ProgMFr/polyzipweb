@@ -2,14 +2,16 @@ import { readFileSync } from "node:fs";
 import postcss, { type Rule } from "postcss";
 import { describe, expect, it } from "vitest";
 
-const css = postcss.parse(
-  readFileSync(new URL("./circuit-background.module.css", import.meta.url), "utf8"),
+const cssSource = readFileSync(
+  new URL("./circuit-background.module.css", import.meta.url),
+  "utf8",
 );
+const css = postcss.parse(cssSource);
 
 function declarationsFor(selector: string) {
   const declarations: Record<string, string> = {};
   css.walkRules((rule: Rule) => {
-    if (!rule.selectors.includes(selector)) return;
+    if (rule.parent?.type !== "root" || !rule.selectors.includes(selector)) return;
     rule.walkDecls((declaration) => {
       declarations[declaration.prop] = declaration.value;
     });
@@ -17,18 +19,18 @@ function declarationsFor(selector: string) {
   return declarations;
 }
 
-describe("circuit pointer light styling", () => {
-  it("uses a low-intensity ring with a clear reading area under the cursor", () => {
-    const pointer = declarationsFor('.background[data-pointer-active="true"] .pulse:first-child');
-    const contrastCore = declarationsFor(".background::after");
-    const activeCore = declarationsFor('.background[data-pointer-active="true"]::after');
+describe("automatic circuit styling", () => {
+  it("animates lightweight current dashes along subdued vector traces", () => {
+    const background = declarationsFor(".background");
+    const trace = declarationsFor(".traces path");
+    const signal = declarationsFor(".signals path");
 
-    expect(Number(pointer.opacity)).toBeLessThanOrEqual(0.45);
-    expect(pointer["mask-image"]).toContain("transparent 0 24%");
-    expect(pointer["mask-image"]).toContain("#000 52%");
-    expect(pointer.animation).toBe("none");
-    expect(contrastCore).toMatchObject({ width: "184px", height: "184px", opacity: "0" });
-    expect(contrastCore.background).toContain("rgb(4 9 13 / 88%)");
-    expect(activeCore.opacity).toBe("1");
+    expect(background.contain).toBe("strict");
+    expect(trace.stroke).toContain("/ 19%");
+    expect(signal.animation).toContain("electric-current");
+    expect(signal["stroke-dasharray"]).toBe(".012 .012 .035 .941");
+    expect(signal["vector-effect"]).toBe("non-scaling-stroke");
+    expect(cssSource).not.toContain("url(");
+    expect(cssSource).not.toContain("pointer-active");
   });
 });

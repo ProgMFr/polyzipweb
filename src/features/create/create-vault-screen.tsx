@@ -111,7 +111,7 @@ export function CreateVaultScreen() {
     cancel();
     setError(null);
     setResultNoticeOpen(false);
-    setNotice(locale === "ar" ? "تم إلغاء العملية. لم يتم إنشاء ملف." : "Operation cancelled. No file was created.");
+    setNotice(locale === "ar" ? "أُلغيت العملية. لم تُنشأ خزنة." : "Cancelled. No vault was created.");
   };
 
   useTerminalStatus({
@@ -644,8 +644,8 @@ export function CreateVaultScreen() {
         </dl>
         <p className="muted">
           {locale === "ar"
-            ? "تستخدم الملفات الكبيرة تخزيناً مؤقتاً خاصاً بالمتصفح، بما فيه بيانات غير مشفرة أثناء المعالجة. يُنظف عند الانتهاء أو الإلغاء؛ وتُزال بقايا التعطل عند الاستخدام التالي. لا يتم رفع ملفاتك."
-            : "Large files use private temporary browser storage, including plaintext during processing. Working files are cleaned after use or cancellation; crash leftovers are cleaned on the next use. Nothing is uploaded."}
+            ? "تستخدم الخزن الكبيرة مساحة عمل مؤقتة في المتصفح، وقد تحتوي بيانات غير مشفّرة حتى تنتهي العملية. يمسحها PolyZip بعد الإكمال أو الإلغاء، وينظف بقايا التعطل عند التشغيل التالي. لا يتم رفع أي ملف."
+            : "Large vaults use temporary browser storage and may hold unencrypted working data until the job ends. PolyZip clears it after completion or cancellation, and on the next launch after a crash. Nothing is uploaded."}
         </p>
       </Modal>
     </main>

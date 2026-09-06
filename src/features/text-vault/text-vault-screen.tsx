@@ -59,8 +59,8 @@ export function TextVaultScreen() {
   });
 
   const inputLimitMessage = (targetMode: Mode = mode) => targetMode === "hide"
-    ? s("The message exceeds the 256 KiB limit. Shorten it before processing.", "تتجاوز الرسالة حد 256 KiB. اختصرها قبل المعالجة.")
-    : s("The encoded text exceeds the 2,097,152-character limit. The paste was not truncated.", "يتجاوز النص المشفر حد 2,097,152 حرفاً. لم يتم اقتطاع النص الملصق.");
+    ? s("Message is over the 256 KiB limit.", "الرسالة أكبر من حد 256 KiB.")
+    : s("Encoded text is over the 2,097,152-character limit. Nothing was cut.", "النص المشفّر أكبر من حد 2,097,152 حرفاً. لم يُحذف منه شيء.");
 
   useEffect(() => () => {
     editRevision.current += 1;
@@ -143,8 +143,8 @@ export function TextVaultScreen() {
       setPassword("");
       setConfirmation("");
       setCompletion(mode === "hide"
-        ? s("Text hidden successfully. The complete encoded text is available in Output.", "تم إخفاء النص بنجاح. النص المشفر الكامل متاح في النتيجة.")
-        : s("Text revealed successfully. Your message is available in Output.", "تم إظهار النص بنجاح. رسالتك متاحة في النتيجة."));
+        ? s("Encoded text ready. Copy the full result from Output.", "النص المشفّر جاهز. انسخ النتيجة كاملة من قسم النتيجة.")
+        : s("Message unlocked. Read it in Output.", "فُتحت الرسالة. ستجدها في قسم النتيجة."));
     } catch (cause) {
       setOutput("");
       setError(
@@ -218,8 +218,8 @@ export function TextVaultScreen() {
           </button>
         </div>
         <p className={styles.modeHint}>{mode === "hide"
-          ? s("Encrypt a message inside visible decoy text.", "شفّر رسالة داخل نص تمويه ظاهر.")
-          : s("Read a hidden message with its password.", "اقرأ رسالة مخفية باستخدام كلمة مرورها.")}</p>
+          ? s("Encrypt a message and blend it into the decoy text.", "شفّر رسالة وادمجها داخل نص التمويه.")
+          : s("Paste encoded text and enter its password.", "الصق النص المشفّر وأدخل كلمة مروره.")}</p>
       </div>
 
       <div className={styles.workspace}>
@@ -330,7 +330,7 @@ export function TextVaultScreen() {
                       type="text"
                       value={customDecoy}
                       onChange={(event) => setCustomDecoy(event.target.value)}
-                      placeholder={s("Enter the visible text", "أدخل النص الظاهر")}
+                      placeholder={s("Type the text people will see", "اكتب النص الذي سيظهر للآخرين")}
                       disabled={busy}
                       required
                       dir="auto"
@@ -408,14 +408,14 @@ export function TextVaultScreen() {
             ) : (
               <div className={styles.emptyOutput}>
                 <p>{mode === "hide"
-                  ? s("Your encoded text will appear here.", "سيظهر النص المشفر هنا.")
-                  : s("Your revealed message will appear here.", "ستظهر الرسالة المستخرجة هنا.")}</p>
-                <p>{s("Enter the text and password, then process.", "أدخل النص وكلمة المرور، ثم ابدأ المعالجة.")}</p>
+                  ? s("Encoded text appears here.", "يظهر النص المشفّر هنا.")
+                  : s("Your message appears here.", "تظهر رسالتك هنا.")}</p>
+                <p>{s("Add text and a password, then run.", "أضف النص وكلمة المرور، ثم شغّل العملية.")}</p>
               </div>
             )}
             <p className={styles.outputHint}>{output.length > OUTPUT_PREVIEW_CHARACTERS
-              ? s("Preview is shortened. Copy includes the complete output.", "المعاينة مختصرة. زر النسخ ينسخ النتيجة كاملة.")
-              : s("Copy preserves the complete text, including invisible characters.", "يحافظ النسخ على النص كاملاً، بما فيه الأحرف غير المرئية.")}</p>
+              ? s("Preview shortened. Copy still includes every character.", "المعاينة مختصرة، لكن النسخ يشمل كل حرف.")
+              : s("Copy keeps the invisible characters that carry the message.", "يحافظ النسخ على الأحرف غير المرئية التي تحمل الرسالة.")}</p>
           </fieldset>
         </AppPanel>
       </div>
@@ -427,7 +427,7 @@ export function TextVaultScreen() {
         aria-label={s("Text processing actions", "إجراءات معالجة النص")}
         tabIndex={-1}
       >
-        <p>{s("Text is processed locally. Nothing is uploaded.", "يُعالج النص محلياً. لا يتم رفع أي شيء.")}</p>
+        <p>{s("Encryption runs on this device. Nothing is uploaded.", "يعمل التشفير على هذا الجهاز. لا يتم رفع أي نص.")}</p>
         <button className="primary-button" type="button" onClick={process} disabled={!canProcess}>
           <CommandLabel>{s("Process text", "معالجة النص")}</CommandLabel>
         </button>
@@ -442,7 +442,7 @@ export function TextVaultScreen() {
         locale={locale}
         state={busy ? "processing" : error ? "error" : completion ? "success" : "info"}
         label={busy
-          ? (progress ? operationStageLabel(progress.stage, locale) : s("Processing text locally…", "جارٍ معالجة النص محلياً…"))
+          ? (progress ? operationStageLabel(progress.stage, locale) : s("Working on text…", "جارٍ العمل على النص…"))
           : error ?? completion ?? notice ?? ""}
         onClose={closeFeedback}
         onCancel={busy ? cancelProcessing : undefined}

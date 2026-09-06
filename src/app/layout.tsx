@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     default: "PolyZip",
     template: "%s · PolyZip",
   },
-  description: "Create, inspect, and extract private PolyZip vaults in your browser.",
+  description: "Hide encrypted files inside everyday media. Everything stays on your device.",
   applicationName: "PolyZip",
   icons: {
     icon: "/brand/polyzip-logo-nightwire.png",

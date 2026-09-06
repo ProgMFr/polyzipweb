@@ -82,7 +82,7 @@ export function SettingsScreen() {
   const cleanupHintId = useId();
   useTerminalStatus({
     state: "ready",
-    detail: translate(locale, "Session preferences", "تفضيلات الجلسة"),
+    detail: translate(locale, "Preferences", "التفضيلات"),
   });
 
   return (
@@ -178,8 +178,8 @@ export function SettingsScreen() {
             <span className={styles.settingDescription} id={cleanupHintId}>
               {translate(
                 locale,
-                "Automatic cleanup is not implemented. Your saved preference has no effect on files in this version.",
-                "التنظيف التلقائي غير متاح بعد. تفضيلك المحفوظ لا يؤثر على الملفات في هذا الإصدار.",
+                "Automatic cleanup is not available yet; this setting currently changes nothing.",
+                "التنظيف التلقائي غير متاح حالياً، لذلك لا يغيّر هذا الخيار أي شيء.",
               )}
             </span>
           </div>

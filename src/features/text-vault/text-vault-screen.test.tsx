@@ -92,7 +92,7 @@ describe("Hidden text screen Worker integration", () => {
     expect(screen.getByRole("textbox", { name: "Message or encoded text" })).toHaveAccessibleDescription("Message limit: 256 KiB of UTF-8 text.");
     expect(screen.getByRole("button", { name: "Copy" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Process text" })).toBeDisabled();
-    expect(screen.getByText("Your encoded text will appear here.")).toBeInTheDocument();
+    expect(screen.getByText("Encoded text appears here.")).toBeInTheDocument();
     expect(container.querySelector("pre")).not.toBeInTheDocument();
     expect(worker.hideText).not.toHaveBeenCalled();
     expect(worker.revealText).not.toHaveBeenCalled();
@@ -142,7 +142,7 @@ describe("Hidden text screen Worker integration", () => {
     fireEvent.click(screen.getByRole("button", { name: "إظهار" }));
     expect(screen.getByRole("button", { name: "إظهار" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.queryByLabelText("تأكيد كلمة المرور", { exact: true })).not.toBeInTheDocument();
-    expect(screen.getByText("ستظهر الرسالة المستخرجة هنا.")).toBeInTheDocument();
+    expect(screen.getByText("تظهر رسالتك هنا.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "نسخ" })).toBeDisabled();
   });
 
@@ -173,7 +173,7 @@ describe("Hidden text screen Worker integration", () => {
     fireEvent.click(screen.getByRole("button", { name: "Process text" }));
 
     const completion = await screen.findByRole("dialog", { name: "Complete" });
-    expect(completion).toHaveTextContent("Text hidden successfully.");
+    expect(completion).toHaveTextContent("Encoded text ready.");
     expect(container).not.toContainElement(completion);
     closeFeedback();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -183,7 +183,7 @@ describe("Hidden text screen Worker integration", () => {
     });
     expect(worker.hideText.mock.calls[0][1]?.signal).toBeInstanceOf(AbortSignal);
     expect(container.querySelector("pre")?.textContent).toHaveLength(8_000);
-    expect(screen.getByText("Preview is shortened. Copy includes the complete output.")).toBeInTheDocument();
+    expect(screen.getByText("Preview shortened. Copy still includes every character.")).toBeInTheDocument();
     expect(screen.getByLabelText("Password", { exact: true })).toHaveValue("");
     expect(screen.getByLabelText("Confirm password", { exact: true })).toHaveValue("");
     fireEvent.click(screen.getByRole("button", { name: "Copy" }));
@@ -206,7 +206,7 @@ describe("Hidden text screen Worker integration", () => {
     expect(input).toBeDisabled();
     const processing = screen.getByRole("dialog", { name: "Processing" });
     expect(container).not.toContainElement(processing);
-    expect(within(processing).getByRole("progressbar", { name: "Processing text locally…" })).toBeInTheDocument();
+    expect(within(processing).getByRole("progressbar", { name: "Working on text…" })).toBeInTheDocument();
     expect(within(outputPane).queryByRole("progressbar")).not.toBeInTheDocument();
     expect(screen.getAllByRole("progressbar")).toHaveLength(1);
     expect(within(processing).getByRole("button", { name: "Cancel" })).toBeEnabled();
@@ -252,7 +252,7 @@ describe("Hidden text screen Worker integration", () => {
     expect(clearButton).toBeDisabled();
     expect(passwordInput).toBeDisabled();
     await act(async () => { pending.resolve("revealed private message"); await pending.promise; });
-    expect(screen.getByRole("dialog", { name: "Complete" })).toHaveTextContent("Text revealed successfully.");
+    expect(screen.getByRole("dialog", { name: "Complete" })).toHaveTextContent("Message unlocked.");
     closeFeedback();
     expect(container.querySelector("pre")).toHaveTextContent("revealed private message");
     expect(screen.getByLabelText("Password", { exact: true })).toHaveValue("");
@@ -335,7 +335,7 @@ describe("Hidden text screen Worker integration", () => {
     fireEvent.change(screen.getByLabelText("تأكيد كلمة المرور", { exact: true }), { target: { value: "text-password-123" } });
     fireEvent.click(screen.getByRole("button", { name: "معالجة النص" }));
     const dialog = await screen.findByRole("dialog", { name: "جارٍ المعالجة" });
-    expect(within(dialog).getByRole("progressbar", { name: "جارٍ معالجة النص محلياً…" })).toBeInTheDocument();
+    expect(within(dialog).getByRole("progressbar", { name: "جارٍ العمل على النص…" })).toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole("button", { name: "إغلاق وإلغاء العملية" }));
     expect(worker.hideText.mock.calls[0][1]?.signal?.aborted).toBe(true);
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();

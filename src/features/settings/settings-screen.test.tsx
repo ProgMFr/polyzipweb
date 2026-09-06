@@ -127,7 +127,7 @@ describe("Settings accessibility and truthful preferences", () => {
     expect(motionSwitch.tagName).toBe("INPUT");
     expect(motionSwitch).toHaveAttribute("type", "checkbox");
     expect(motionSwitch.closest("label")).toHaveTextContent("Reduce motion");
-    expect(motionSwitch).toHaveAccessibleDescription("Keep the circuit background static and disable terminal typing, blinking, and tab text scrambling.");
+    expect(motionSwitch).toHaveAccessibleDescription("Stops circuit pulses, typing effects, blinking, and hover scrambling.");
     expect(motionSwitch).toHaveAttribute("aria-checked", "false");
     const motionLabel = motionSwitch.closest("label")!;
     expect(within(motionLabel).getByText("[ ]")).toHaveAttribute("aria-hidden", "true");
@@ -148,7 +148,7 @@ describe("Settings accessibility and truthful preferences", () => {
     expect(schedule).toBeDisabled();
     await waitFor(() => expect(schedule).toHaveValue("oneWeek"));
     expect(schedule).toHaveAccessibleDescription(
-      "Automatic cleanup is not implemented. Your saved preference has no effect on files in this version.",
+      "Automatic cleanup is not available yet; this setting currently changes nothing.",
     );
     fireEvent.click(screen.getByRole("switch", { name: "Reduce motion" }));
     expect(localStorage.getItem("polyzip.cleanupSchedule")).toBe("oneWeek");
@@ -160,13 +160,13 @@ describe("Settings accessibility and truthful preferences", () => {
     const schedule = screen.getByRole("combobox", { name: "تنظيف ملفات العمل المؤقتة — غير مفعّل" });
     expect(schedule).toBeDisabled();
     expect(schedule).toHaveAccessibleDescription(
-      "التنظيف التلقائي غير متاح بعد. تفضيلك المحفوظ لا يؤثر على الملفات في هذا الإصدار.",
+      "التنظيف التلقائي غير متاح حالياً، لذلك لا يغيّر هذا الخيار أي شيء.",
     );
   });
 
   it("shows an honest empty history without fabricated rows or a clear action", async () => {
     await renderSettings();
-    expect(screen.getByText("No operations in this session.")).toBeInTheDocument();
+    expect(screen.getByText("No operations yet.")).toBeInTheDocument();
     expect(screen.queryByRole("list", { name: "Recent operations" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Clear recent operation history" })).not.toBeInTheDocument();
   });
@@ -184,7 +184,7 @@ describe("Settings accessibility and truthful preferences", () => {
     expect(within(list).queryByText("fixture-0.zip")).not.toBeInTheDocument();
     expect(within(list).getByText("fixture-1.zip")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Clear recent operation history" }));
-    expect(screen.getByText("No operations in this session.")).toBeInTheDocument();
+    expect(screen.getByText("No operations yet.")).toBeInTheDocument();
     expect(screen.queryByRole("list", { name: "Recent operations" })).not.toBeInTheDocument();
   });
 
@@ -198,7 +198,7 @@ describe("Settings accessibility and truthful preferences", () => {
     expect(document.documentElement).toHaveAttribute("dir", "rtl");
     expect(within(list).getAllByRole("listitem")[0]).toHaveTextContent("تصدير");
     fireEvent.click(screen.getByRole("button", { name: "مسح سجل العمليات الأخيرة" }));
-    expect(screen.getByText("لا توجد عمليات في هذه الجلسة.")).toBeInTheDocument();
+    expect(screen.getByText("لا توجد عمليات بعد.")).toBeInTheDocument();
   });
 
   it("publishes a truthful localized ready state to the terminal footer", async () => {
@@ -212,11 +212,11 @@ describe("Settings accessibility and truthful preferences", () => {
     );
     await screen.findByRole("radiogroup", { name: "Language" });
     await waitFor(() => {
-      expect(screen.getByRole("status", { name: "Terminal context" })).toHaveTextContent("ready: Session preferences");
+      expect(screen.getByRole("status", { name: "Terminal context" })).toHaveTextContent("ready: Preferences");
     });
     fireEvent.click(screen.getByRole("radio", { name: "Arabic" }));
     await waitFor(() => {
-      expect(screen.getByRole("status", { name: "Terminal context" })).toHaveTextContent("ready: تفضيلات الجلسة");
+      expect(screen.getByRole("status", { name: "Terminal context" })).toHaveTextContent("ready: التفضيلات");
     });
   });
 });

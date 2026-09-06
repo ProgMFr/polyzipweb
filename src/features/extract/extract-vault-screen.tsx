@@ -142,8 +142,8 @@ export function ExtractVaultScreen() {
     discardSession();
     clearFeedback();
     setNotice(locale === "ar"
-      ? "تم إلغاء العملية وتحرير جلسة الأرشيف. افتح الملف مرة أخرى للمتابعة."
-      : "Operation cancelled and archive session released. Reopen the file to continue.");
+      ? "أُلغيت العملية. افتح الخزنة مرة أخرى للمتابعة."
+      : "Cancelled. Reopen the vault to continue.");
   };
 
   const reset = () => {
@@ -170,13 +170,13 @@ export function ExtractVaultScreen() {
         const info = await client.analyze(selectedFile, controls);
         if (info.format === "clean") {
           throw new Error(locale === "ar"
-            ? "لم يتم العثور على خزنة PolyZip أو أرشيف ZIP داخل هذا الملف."
-            : "No PolyZip vault or ZIP archive was found in this file.");
+            ? "لا يحتوي هذا الملف على خزنة PolyZip أو أرشيف ZIP."
+            : "This file does not contain a PolyZip vault or ZIP.");
         }
         if (!(info.withinProcessingLimit ?? info.withinMemoryLimit)) {
           throw new Error(locale === "ar"
-            ? "يتجاوز الملف حدود المعالجة أو أن المتصفح لا يدعم التخزين المؤقت للملفات الكبيرة."
-            : "This file exceeds the processing limits, or this browser does not support temporary storage for large files.");
+            ? "هذا الملف أكبر من قدرة هذا المتصفح. تحتاج الخزن الكبيرة إلى مساحة تخزين مؤقتة في المتصفح."
+            : "This file is too large for this browser. Large vaults need temporary browser storage.");
         }
         const value = info.encrypted ? null : await client.open({ file: selectedFile }, controls);
         return { info, value };
@@ -281,7 +281,7 @@ export function ExtractVaultScreen() {
       const result = await run((client, controls) => client.exportZip(opened.sessionId, controls));
       if (!result) return;
       downloadBlob(result.blob, result.fileName);
-      setSuccess(s("ZIP export is ready. Your browser download has started.", "ملف ZIP جاهز. بدأ التنزيل في المتصفح."));
+      setSuccess(s("ZIP ready. Download started.", "ملف ZIP جاهز. بدأ التنزيل."));
       addHistory({ kind: "export", status: "completed", fileName: result.fileName });
     } catch (cause) {
       discardSession();
@@ -347,7 +347,7 @@ export function ExtractVaultScreen() {
                 ) : null}
               </div>
               <input ref={fileInput} type="file" hidden tabIndex={-1} aria-label={t("extract.chooseVault")} disabled={busy} onChange={chooseFile} />
-              <p className={styles.hint}>{s("Choose a vault or ZIP, or drop it here.", "اختر خزنة أو ملف ZIP، أو أفلته هنا.")}</p>
+              <p className={styles.hint}>{s("Choose or drop a PolyZip vault or ZIP.", "اختر خزنة PolyZip أو ZIP، أو أفلتها هنا.")}</p>
               {file && !opened && !analysis?.encrypted && !busy ? (
                 <button className={styles.textButton} type="button" onClick={() => void analyze(file)}>
                   <CommandLabel>{s("Reopen file", "إعادة فتح الملف")}</CommandLabel>
@@ -368,9 +368,9 @@ export function ExtractVaultScreen() {
                   {opened ? <p className={styles.verified}>{t(opened.analysis.format === "v2" ? "extract.integrityVerified" : "extract.archiveIndexed")}</p> : null}
                 </>
               ) : (
-                <p className={styles.hint}>{s("File details appear after inspection.", "تظهر تفاصيل الملف بعد فحصه.")}</p>
+                <p className={styles.hint}>{s("No file checked yet.", "لم يتم فحص ملف بعد.")}</p>
               )}
-              <p className={styles.limit}>{formatBytes(MAX_HIDDEN_FILE_BYTES)} {s("hidden files · temporary storage required", "ملفات مخفية · يتطلب تخزيناً مؤقتاً")}</p>
+              <p className={styles.limit}>{formatBytes(MAX_HIDDEN_FILE_BYTES)} {s("hidden-file limit · uses temporary browser storage", "حد الملفات المخفية · يستخدم تخزيناً مؤقتاً في المتصفح")}</p>
             </fieldset>
 
             {analysis?.encrypted && !opened ? (
@@ -505,8 +505,8 @@ export function ExtractVaultScreen() {
                   )) : (
                     <tr><td colSpan={5} className={styles.emptyEntries}>
                       {opened ? t("extract.noEntries") : analysis?.encrypted
-                        ? s("Unlock the vault to read its manifest.", "افتح الخزنة لعرض محتوياتها.")
-                        : s("Choose a vault to inspect its files.", "اختر خزنة لفحص ملفاتها.")}
+                        ? s("Unlock the vault to list its files.", "افتح الخزنة لعرض قائمة الملفات.")
+                        : s("Choose a vault to list its files.", "اختر خزنة لعرض ملفاتها.")}
                     </td></tr>
                   )}
                 </tbody>
@@ -527,8 +527,8 @@ export function ExtractVaultScreen() {
 
       <AppPanel className={styles.actionBar}>
         <div>
-          <p>{s("Files are processed locally. Nothing is uploaded.", "تُعالج الملفات محلياً. لا يتم رفع أي شيء.")}</p>
-          {opened ? <p className={styles.hint}>{s("Browser downloads: one file directly, or a ZIP for multiple files.", "تنزيلات المتصفح: ملف واحد مباشرة، أو ZIP لعدة ملفات.")}</p> : null}
+          <p>{s("Runs on this device. Nothing is uploaded.", "يعمل على هذا الجهاز. لا يتم رفع أي ملف.")}</p>
+          {opened ? <p className={styles.hint}>{s("One file downloads directly. Multiple files are packed into a ZIP.", "يُنزل الملف الواحد مباشرة، وتُجمع الملفات المتعددة داخل ZIP.")}</p> : null}
         </div>
         {opened ? (
           <button className="primary-button" type="button" onClick={extract} disabled={!selected.size || busy}>
@@ -544,7 +544,7 @@ export function ExtractVaultScreen() {
         locale={locale}
         state={busy ? "processing" : error ? "error" : success ? "success" : "info"}
         label={busy
-          ? progress ? operationStageLabel(progress.stage, locale) : s("Processing archive locally…", "جارٍ معالجة الأرشيف محلياً…")
+          ? progress ? operationStageLabel(progress.stage, locale) : s("Working on archive…", "جارٍ العمل على الأرشيف…")
           : error ?? success ?? notice ?? ""}
         progress={busy && progress && progress.totalBytes > 0 ? progress.processedBytes / progress.totalBytes : undefined}
         detail={busy && progress && progress.totalBytes > 0 ? `${formatBytes(progress.processedBytes)} / ${formatBytes(progress.totalBytes)}` : undefined}
@@ -602,7 +602,7 @@ export function ExtractVaultScreen() {
         {preview?.kind === "text" ? (
           <>
             <p className="muted-copy" role="status">
-              {locale === "ar" ? "معاينة محدودة (حتى 64 KiB للصفحة)" : "Bounded preview (up to 64 KiB per page)"}
+              {locale === "ar" ? "معاينة نصية · 64 KiB لكل صفحة" : "Text preview · 64 KiB per page"}
               {` · ${formatBytes(preview.offset ?? 0)}–${formatBytes(preview.endOffset ?? 0)} / ${formatBytes(preview.entry.size)}`}
             </p>
             <pre className={styles.previewText} dir="auto" tabIndex={0}>{preview.text}</pre>
@@ -611,8 +611,8 @@ export function ExtractVaultScreen() {
         {preview?.kind === "unsupported" ? (
           <p>{preview.tooLarge
             ? (locale === "ar"
-              ? "يتجاوز الملف حد المعاينة. يمكنك إغلاق المعاينة وتنزيل الملف كاملاً؛ حد الصور 8 MiB."
-              : "This file exceeds the preview limit. Close the preview to download the complete file; images are limited to 8 MiB.")
+              ? "بلغت المعاينة حدها. نزّل الملف لفتحه كاملاً؛ معاينة الصور محدودة بـ 8 MiB."
+              : "Preview limit reached. Download the file to open it; image previews are limited to 8 MiB.")
             : `${formatBytes(preview.entry.size)} · ${t("extract.previewUnavailable")}`}</p>
         ) : null}
       </Modal>

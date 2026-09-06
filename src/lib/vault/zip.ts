@@ -173,7 +173,7 @@ export function readZipArchive(zipBytes: Uint8Array): VaultArchiveEntry[] {
     if (expandedBytes > MAX_IN_MEMORY_BYTES) {
       throw new VaultError(
         "size-limit-exceeded",
-        "The expanded archive exceeds the browser MVP memory limit.",
+        "The expanded archive is too large for this browser.",
       );
     }
     if (

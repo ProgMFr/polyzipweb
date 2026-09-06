@@ -38,26 +38,26 @@ function view() {
 describe("PolyZip introduction", () => {
   it("explains the complete workflow with direct actions and only factual limits", async () => {
     view();
-    expect(await screen.findByRole("heading", { level: 1, name: "Hide files in plain sight. Protect them in your browser." })).toBeInTheDocument();
-    const guide = screen.getByRole("list", { name: "How to use PolyZip" });
+    expect(await screen.findByRole("heading", { level: 1, name: "Hide files in plain sight. Keep the key." })).toBeInTheDocument();
+    const guide = screen.getByRole("list", { name: "Pack. Send. Unlock." });
     expect(within(guide).getAllByRole("listitem")).toHaveLength(3);
-    expect(guide).toHaveTextContent("Choose a cover");
-    expect(guide).toHaveTextContent("Send it as a file or document");
-    expect(guide).toHaveTextContent("verify the archive");
-    expect(screen.getByText(/up to 500 MiB/)).toBeInTheDocument();
-    expect(screen.getByText(/cannot recover a forgotten password/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Create a vault" })).toHaveAttribute("href", "/create");
+    expect(guide).toHaveTextContent("Pick a cover");
+    expect(guide).toHaveTextContent("send it as a file or document");
+    expect(guide).toHaveTextContent("check the list");
+    expect(screen.getByText(/500 MiB/)).toBeInTheDocument();
+    expect(screen.getByText(/No password recovery/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Build a vault" })).toHaveAttribute("href", "/create");
     expect(screen.getByRole("link", { name: "Open a vault" })).toHaveAttribute("href", "/extract");
-    expect(screen.getByRole("link", { name: "Use Hidden text" })).toHaveAttribute("href", "/text-vault");
+    expect(screen.getByRole("link", { name: "Open Hidden text" })).toHaveAttribute("href", "/text-vault");
   });
 
   it("switches every intro instruction to Arabic", async () => {
     localStorage.setItem("polyzip.locale", "ar");
     view();
-    expect(await screen.findByRole("heading", { level: 1, name: "أخفِ ملفاتك على مرأى الجميع. احمِها داخل متصفحك." })).toBeInTheDocument();
-    expect(screen.getByText(/من دون رفع الملفات أو كلمة المرور إلى أي خادم/)).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: "أخفِ ملفاتك على مرأى الجميع. واحتفظ بالمفتاح." })).toBeInTheDocument();
+    expect(screen.getByText(/لا تُرفع الملفات أو كلمات المرور/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "إنشاء خزنة" })).toHaveAttribute("href", "/create");
-    expect(screen.getByText(/أرسل كلمة المرور عبر وسيلة منفصلة/)).toBeInTheDocument();
+    expect(screen.getByText(/أرسل كلمة المرور بطريقة أخرى/)).toBeInTheDocument();
     await waitFor(() => expect(document.documentElement).toHaveAttribute("dir", "rtl"));
   });
 });

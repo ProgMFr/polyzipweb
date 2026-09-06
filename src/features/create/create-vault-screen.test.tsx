@@ -141,7 +141,7 @@ describe("Create screen Worker integration", () => {
       cover, sources: [{ file: files[0], path: files[0].name }], password: "test-password-123",
     });
     expect(worker.create.mock.calls[0][1]?.signal).toBeInstanceOf(AbortSignal);
-    expect(screen.getByText("Vault created. Your download is ready.")).toBeInTheDocument();
+    expect(screen.getByText("Vault verified. Download is ready.")).toBeInTheDocument();
     expect(screen.getByLabelText("Password", { exact: true })).toHaveValue("");
     expect(screen.getByLabelText("Confirm password", { exact: true })).toHaveValue("");
     expect(screen.getByTestId("history")).toHaveTextContent("create:completed");
@@ -173,7 +173,7 @@ describe("Create screen Worker integration", () => {
     expect(popup).toContainElement(within(popup).getByRole("progressbar"));
     expect(screen.getByRole("main")).not.toContainElement(popup);
     expect(screen.getByRole("button", { name: "Cancel" })).toBeEnabled();
-    expect(screen.getByRole("checkbox", { name: "Password protection" })).toBeDisabled();
+    expect(screen.getByRole("checkbox", { name: "Encrypt with password" })).toBeDisabled();
     expect(screen.getByRole("radio", { name: "PDF" })).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
     expect(signal?.aborted).toBe(true);
@@ -181,8 +181,8 @@ describe("Create screen Worker integration", () => {
 
     await act(async () => { pending.resolve(createdVault()); await pending.promise; });
     expect(downloadBlob).not.toHaveBeenCalled();
-    expect(screen.queryByText("Vault created. Your download is ready.")).not.toBeInTheDocument();
-    expect(screen.getByText("Operation cancelled. No file was created.")).toBeInTheDocument();
+    expect(screen.queryByText("Vault verified. Download is ready.")).not.toBeInTheDocument();
+    expect(screen.getByText("Cancelled. No vault was created.")).toBeInTheDocument();
     expect(screen.getByTestId("history")).toBeEmptyDOMElement();
     expect(screen.getByRole("button", { name: "Review & create" })).toBeEnabled();
   });
@@ -289,7 +289,7 @@ describe("Create screen Worker integration", () => {
 
   it("keeps password protection native and does not retain a password after switching it off", async () => {
     await renderCreate();
-    const protection = screen.getByRole("checkbox", { name: "Password protection" });
+    const protection = screen.getByRole("checkbox", { name: "Encrypt with password" });
     expect(protection).toBeChecked();
     expect(protection.closest("label")?.querySelector('[aria-hidden="true"]')).toHaveTextContent("[x]");
     enterPassword();
@@ -298,7 +298,7 @@ describe("Create screen Worker integration", () => {
     expect(protection).not.toBeChecked();
     expect(protection.closest("label")?.querySelector('[aria-hidden="true"]')).toHaveTextContent("[ ]");
     expect(screen.queryByLabelText("Password", { exact: true })).not.toBeInTheDocument();
-    expect(screen.getByText("The ZIP payload will include an integrity checksum but no password.")).toBeInTheDocument();
+    expect(screen.getByText("No password. Changes can be detected, but anyone can extract the files.")).toBeInTheDocument();
     fireEvent.click(protection);
     expect(screen.getByLabelText("Password", { exact: true })).toHaveValue("");
     expect(screen.getByLabelText("Confirm password", { exact: true })).toHaveValue("");

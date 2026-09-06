@@ -4,8 +4,8 @@ import { AppShell } from "@/components/shell/app-shell";
 import { IntroScreen } from "@/features/intro/intro-screen";
 
 export const metadata: Metadata = {
-  title: "How to use PolyZip",
-  description: "Learn how to create, send, open, and extract a private PolyZip vault.",
+  title: "Hide files locally",
+  description: "Pick a cover, lock your files, and open them later without uploading anything.",
 };
 
 export default function HomePage() {

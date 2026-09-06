@@ -153,7 +153,7 @@ describe("terminal feedback popup", () => {
     expect(screen.queryByRole("list")).not.toBeInTheDocument();
     rerender(<TerminalFeedbackDialog open locale="en" state="processing" label="Compressing files" finishing progress={.2} detail="0 B / 100 B" onClose={vi.fn()} onCancel={vi.fn()} />);
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
-    expect(screen.getByRole("status")).toHaveTextContent("Work complete");
+    expect(screen.getByRole("status")).toHaveTextContent("Finalizing output");
     expect(screen.getByRole("button", { name: "Close and discard result" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Discard result" })).toBeInTheDocument();
     expect(screen.queryByText("0 B / 100 B")).not.toBeInTheDocument();

@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "PolyZip",
     short_name: "PolyZip",
-    description: "Create and inspect private archives without uploading your files.",
+    description: "Hide encrypted files inside everyday media. Nothing is uploaded.",
     start_url: "/",
     display: "standalone",
     background_color: "#04090d",

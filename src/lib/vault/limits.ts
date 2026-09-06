@@ -33,7 +33,7 @@ export function assertWithinMemoryLimit(byteLength: number, label = "Input") {
   if (byteLength > MAX_IN_MEMORY_BYTES) {
     throw new VaultError(
       "size-limit-exceeded",
-      `${label} is larger than the ${MAX_IN_MEMORY_BYTES / 1024 / 1024} MB browser MVP limit.`,
+      `${label} is larger than the ${MAX_IN_MEMORY_BYTES / 1024 / 1024} MiB limit for this browser.`,
     );
   }
 }

@@ -116,7 +116,7 @@ describe("Text Vault input bounds", () => {
     const event = pasteEvent(field, "C".repeat(MAX_TEXT_CARRIER_CHARACTERS + 1));
     expect(event.defaultPrevented).toBe(true);
     expect(field).toHaveValue("keep existing carrier");
-    expect(screen.getByRole("alert")).toHaveTextContent("paste was not truncated");
+    expect(screen.getByRole("alert")).toHaveTextContent("Nothing was cut");
     expect(worker.revealText).not.toHaveBeenCalled();
   });
 

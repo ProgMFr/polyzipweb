@@ -70,7 +70,7 @@ export function TerminalFeedbackDialog({
         <TerminalProcessLog locale={locale} entries={transcript} />
         {processing ? (
           <ProgressPanel
-            label={finishing ? (arabic ? "اكتملت المعالجة" : "Work complete") : label}
+            label={finishing ? (arabic ? "جارٍ إنهاء النتيجة" : "Finalizing output") : label}
             progress={finishing ? 1 : progress}
             detail={finishing ? undefined : detail}
             onCancel={onCancel}

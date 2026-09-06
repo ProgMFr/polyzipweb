@@ -65,7 +65,7 @@ function opened(entries: ArchiveEntryMetadata[], encrypted = false): OpenedVault
 
 async function renderExtract() {
   const result = render(<WorkspaceProvider><ExtractVaultScreen /></WorkspaceProvider>);
-  await screen.findByRole("heading", { name: "Inspect and extract" });
+  await screen.findByRole("heading", { name: "Open vault" });
   return result;
 }
 
@@ -131,7 +131,7 @@ describe("Extract screen metadata-only Worker integration", () => {
     expect(within(manifest).getByRole("columnheader", { name: "Name" })).toHaveAttribute("aria-sort", "ascending");
     expect(within(manifest).getByRole("columnheader", { name: "Type" })).toBeInTheDocument();
     expect(within(manifest).getByRole("columnheader", { name: "Size" })).toBeInTheDocument();
-    expect(within(manifest).getByText("Choose a vault to inspect its files.")).toBeInTheDocument();
+    expect(within(manifest).getByText("Choose a vault to list its files.")).toBeInTheDocument();
     expect(screen.queryAllByRole("checkbox")).toHaveLength(0);
     expect(screen.getByRole("textbox", { name: "Search files" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Select all" })).toBeDisabled();
@@ -179,17 +179,17 @@ describe("Extract screen metadata-only Worker integration", () => {
     expect(container).not.toContainElement(dialog);
     expect(dialog).toContainElement(screen.getByRole("progressbar"));
     expect(screen.getAllByRole("progressbar")).toHaveLength(1);
-    expect(screen.getByRole("progressbar", { name: "Processing archive locally…" })).not.toHaveAttribute("aria-valuenow");
+    expect(screen.getByRole("progressbar", { name: "Working on archive…" })).not.toHaveAttribute("aria-valuenow");
     expect(screen.getAllByRole("button", { name: "Cancel" })).toHaveLength(1);
     expect(within(container).getByRole("button", { name: /^Extract selected/ })).toBeDisabled();
     expect(within(container).getByRole("checkbox", { name: "report.txt" })).toBeDisabled();
-    expect(within(container).getByText("Browser downloads: one file directly, or a ZIP for multiple files.")).toBeInTheDocument();
+    expect(within(container).getByText("One file downloads directly. Multiple files are packed into a ZIP.")).toBeInTheDocument();
 
     const signal = worker.downloadSelected.mock.calls[0][1]?.signal;
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
     expect(signal?.aborted).toBe(true);
     expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
-    expect(screen.getByRole("dialog", { name: "Notice" })).toHaveTextContent(/Operation cancelled and archive session released/);
+    expect(screen.getByRole("dialog", { name: "Notice" })).toHaveTextContent(/Cancelled\. Reopen the vault/);
     closeFeedbackDialog();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Reopen file" })).toBeEnabled();
@@ -210,9 +210,9 @@ describe("Extract screen metadata-only Worker integration", () => {
     worker.exportZip.mockResolvedValue(zipDownload);
     const { container } = await renderExtract();
     const file = chooseArchive(container);
-    await screen.findByRole("button", { name: "Unlock" });
+    await screen.findByRole("button", { name: "Unlock vault" });
     fireEvent.change(screen.getByLabelText("Password", { exact: true }), { target: { value: "private-session-password" } });
-    fireEvent.click(screen.getByRole("button", { name: "Unlock" }));
+    fireEvent.click(screen.getByRole("button", { name: "Unlock vault" }));
 
     const extract = await screen.findByRole("button", { name: "Extract selected (2)" });
     expect(worker.open.mock.calls[0][0]).toEqual({ file, password: "private-session-password" });
@@ -234,12 +234,12 @@ describe("Extract screen metadata-only Worker integration", () => {
     expect(worker.exportZip.mock.calls[0][0]).toBe(metadata.sessionId);
     expect(JSON.stringify(localStorage)).not.toContain("private-session-password");
     expect(JSON.stringify(sessionStorage)).not.toContain("private-session-password");
-    expect(screen.getByRole("dialog", { name: "Complete" })).toHaveTextContent("ZIP export is ready.");
+    expect(screen.getByRole("dialog", { name: "Complete" })).toHaveTextContent("ZIP ready. Download started.");
     closeFeedbackDialog();
 
     fireEvent.click(screen.getByRole("button", { name: "Clear" }));
     chooseArchive(container);
-    await screen.findByRole("button", { name: "Unlock" });
+    await screen.findByRole("button", { name: "Unlock vault" });
     expect(screen.getByLabelText("Password", { exact: true })).toHaveValue("");
     expect(worker.reset).toHaveBeenCalled();
   });
@@ -259,8 +259,8 @@ describe("Extract screen metadata-only Worker integration", () => {
     await act(async () => { pending.resolve(opened([entry("late-secret.txt")])); await pending.promise; });
     expect(screen.queryByText("late-secret.txt")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /^Extract selected/ })).not.toBeInTheDocument();
-    expect(screen.queryByText("Integrity verified")).not.toBeInTheDocument();
-    expect(screen.getByRole("dialog", { name: "Notice" })).toHaveTextContent(/Operation cancelled and archive session released/);
+    expect(screen.queryByText("Integrity check passed")).not.toBeInTheDocument();
+    expect(screen.getByRole("dialog", { name: "Notice" })).toHaveTextContent(/Cancelled\. Reopen the vault/);
     expect(downloadBlob).not.toHaveBeenCalled();
   });
 
@@ -331,7 +331,7 @@ describe("Extract screen metadata-only Worker integration", () => {
     fireEvent.click(screen.getByRole("button", { name: "Preview" }));
 
     const dialog = await screen.findByRole("dialog", { name: "huge.png" });
-    expect(dialog).toHaveTextContent("This file exceeds the preview limit.");
+    expect(dialog).toHaveTextContent("Preview limit reached.");
     expect(worker.preview).not.toHaveBeenCalled();
     expect(worker.reset).toHaveBeenCalledTimes(resetsBefore);
     fireEvent.keyDown(document, { key: "Escape" });
@@ -353,12 +353,12 @@ describe("Extract screen metadata-only Worker integration", () => {
     fireEvent.click(screen.getByRole("button", { name: "Preview" }));
 
     const dialog = await screen.findByRole("dialog", { name: "photo.png" });
-    expect(dialog).toHaveTextContent("This file exceeds the preview limit.");
+    expect(dialog).toHaveTextContent("Preview limit reached.");
     expect(worker.preview).toHaveBeenCalledTimes(1);
     expect(worker.reset).toHaveBeenCalledTimes(resetsBefore);
     fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.getByRole("checkbox", { name: "photo.png" })).toBeChecked();
-    expect(screen.getByText("Integrity verified")).toBeInTheDocument();
+    expect(screen.getByText("Integrity check passed")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Extract selected (1)" }));
     await waitFor(() => expect(downloadBlob).toHaveBeenCalledWith(download.blob, download.fileName));
     expect(worker.downloadSelected.mock.calls[0][0]).toEqual({ sessionId: "worker-session-1", names: ["photo.png"] });
@@ -404,9 +404,9 @@ describe("Extract screen metadata-only Worker integration", () => {
       .mockResolvedValueOnce(opened([entry("report.txt")], true));
     const { container } = await renderExtract();
     chooseArchive(container);
-    await screen.findByRole("button", { name: "Unlock" });
+    await screen.findByRole("button", { name: "Unlock vault" });
     fireEvent.change(screen.getByLabelText("Password", { exact: true }), { target: { value: "wrong-password" } });
-    fireEvent.click(screen.getByRole("button", { name: "Unlock" }));
+    fireEvent.click(screen.getByRole("button", { name: "Unlock vault" }));
 
     const errorDialog = await screen.findByRole("dialog", { name: "Operation failed" });
     expect(errorDialog).toHaveTextContent("Incorrect password.");
@@ -416,7 +416,7 @@ describe("Extract screen metadata-only Worker integration", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.getByLabelText("Password", { exact: true })).toHaveValue("");
     fireEvent.change(screen.getByLabelText("Password", { exact: true }), { target: { value: "correct-password" } });
-    fireEvent.click(screen.getByRole("button", { name: "Unlock" }));
+    fireEvent.click(screen.getByRole("button", { name: "Unlock vault" }));
     await screen.findByRole("button", { name: "Extract selected (1)" });
     expect(screen.getByRole("checkbox", { name: "report.txt" })).toBeChecked();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();

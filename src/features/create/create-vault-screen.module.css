@@ -404,17 +404,38 @@ button.addFiles {
 }
 
 .manifestFooter {
-  display: flex;
+  display: grid;
   flex: 0 0 auto;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 18px;
+  gap: 8px;
   padding-block-start: 15px;
   border-block-start: 1px solid var(--border);
   color: var(--text-muted);
   font-size: 0.9em;
 }
+
+.capacitySummary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 18px;
+}
+
+.capacityProgress {
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: var(--background);
+  color: var(--primary);
+  accent-color: var(--primary);
+  appearance: none;
+}
+
+.capacityProgress::-webkit-progress-bar { background: var(--background); }
+.capacityProgress::-webkit-progress-value { background: linear-gradient(90deg, var(--accent), var(--primary)); }
+.capacityProgress::-moz-progress-bar { background: linear-gradient(90deg, var(--accent), var(--primary)); }
 
 .actionStrip {
   display: flex;
@@ -822,7 +843,8 @@ button.addFiles {
     inset-inline-end: 3px;
   }
 
-  .manifestFooter { align-items: flex-start; flex-direction: column; padding: 12px 4px 0; }
+  .manifestFooter { padding: 12px 4px 0; }
+  .capacitySummary { align-items: flex-start; flex-direction: column; }
   .actionStrip { min-height: 0; align-items: stretch; padding: 16px 14px; }
   .actionStrip p { color: var(--text-muted); font-size: .82em; line-height: 1.55; }
   .actionStrip :global(.inline-actions) { display: grid; width: 100%; }

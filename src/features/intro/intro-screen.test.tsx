@@ -38,7 +38,7 @@ function view() {
 describe("PolyZip introduction", () => {
   it("explains the complete workflow with direct actions and only factual limits", async () => {
     view();
-    expect(await screen.findByRole("heading", { level: 1, name: "Protect files locally. Open them with PolyZip." })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: "Hide files in plain sight. Protect them in your browser." })).toBeInTheDocument();
     const guide = screen.getByRole("list", { name: "How to use PolyZip" });
     expect(within(guide).getAllByRole("listitem")).toHaveLength(3);
     expect(guide).toHaveTextContent("Choose a cover");
@@ -54,7 +54,7 @@ describe("PolyZip introduction", () => {
   it("switches every intro instruction to Arabic", async () => {
     localStorage.setItem("polyzip.locale", "ar");
     view();
-    expect(await screen.findByRole("heading", { level: 1, name: "احمِ ملفاتك محلياً وافتحها باستخدام PolyZip." })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: "أخفِ ملفاتك على مرأى الجميع. احمِها داخل متصفحك." })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "إنشاء خزنة" })).toHaveAttribute("href", "/create");
     expect(screen.getByText(/أرسل كلمة المرور عبر وسيلة منفصلة/)).toBeInTheDocument();
     await waitFor(() => expect(document.documentElement).toHaveAttribute("dir", "rtl"));

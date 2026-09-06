@@ -17,7 +17,7 @@ const en = {
   "nav.settings": "Settings",
 
   "intro.eyebrow": "Quick start",
-  "intro.title": "Protect files locally. Open them with PolyZip.",
+  "intro.title": "Hide files in plain sight. Protect them in your browser.",
   "intro.summary":
     "Create an authenticated vault inside an image, PDF, video, or audio file. The cover, protected files, and password are processed in this browser.",
   "intro.createAction": "Create a vault",
@@ -88,7 +88,6 @@ const en = {
   "create.changeCover": "Change",
   "create.localOnly": "Files are processed locally. Nothing is uploaded.",
   "create.filesTotal": "Total:",
-  "create.inputLimit": "{{limit}} hidden files · 64 MiB cover",
   "create.passwordMatch": "passwords match",
   "create.reviewAction": "Review & create",
   "create.type.image": "Image",
@@ -256,7 +255,7 @@ const ar = {
   "nav.settings": "الإعدادات",
 
   "intro.eyebrow": "بدء سريع",
-  "intro.title": "احمِ ملفاتك محلياً وافتحها باستخدام PolyZip.",
+  "intro.title": "أخفِ ملفاتك على مرأى الجميع. احمِها داخل متصفحك.",
   "intro.summary":
     "أنشئ خزنة موثّقة داخل صورة أو ملف PDF أو فيديو أو ملف صوتي. تتم معالجة ملف الغطاء والملفات المحمية وكلمة المرور داخل هذا المتصفح.",
   "intro.createAction": "إنشاء خزنة",
@@ -327,7 +326,6 @@ const ar = {
   "create.changeCover": "تغيير",
   "create.localOnly": "تُعالج الملفات محلياً. لا يتم رفع أي شيء.",
   "create.filesTotal": "الإجمالي:",
-  "create.inputLimit": "ملفات مخفية {{limit}} · غلاف 64 MiB",
   "create.passwordMatch": "كلمتا المرور متطابقتان",
   "create.reviewAction": "مراجعة وإنشاء",
   "create.type.image": "صورة",

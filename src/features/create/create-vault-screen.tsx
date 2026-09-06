@@ -547,10 +547,23 @@ export function CreateVaultScreen() {
             </div>
 
             <FilePagination total={sources.length} page={pageRange.page} onPageChange={setPage} disabled={busy} />
-            <div className={styles.manifestFooter}>
-              <span>{t("create.filesTotal")} {sources.length} {t("common.files")} · <bdi>{formatBytes(totalBytes)}</bdi></span>
-              <span>{t("create.inputLimit", { limit: formatBytes(MAX_HIDDEN_FILE_BYTES) })}</span>
-            </div>
+            {sources.length > 0 ? (
+              <div className={styles.manifestFooter}>
+                <div className={styles.capacitySummary}>
+                  <span>{t("create.filesTotal")} {sources.length} {t("common.files")}</span>
+                  <span dir="ltr">
+                    <bdi>{formatBytes(totalBytes)}</bdi> / <bdi>{formatBytes(MAX_HIDDEN_FILE_BYTES)}</bdi>
+                  </span>
+                </div>
+                <progress
+                  className={styles.capacityProgress}
+                  max={MAX_HIDDEN_FILE_BYTES}
+                  value={Math.min(totalBytes, MAX_HIDDEN_FILE_BYTES)}
+                  aria-label={locale === "ar" ? "سعة الملفات المخفية المستخدمة" : "Hidden-file capacity used"}
+                  aria-valuetext={`${formatBytes(totalBytes)} / ${formatBytes(MAX_HIDDEN_FILE_BYTES)}`}
+                />
+              </div>
+            ) : null}
             </div>
           </AppPanel>
         </section>

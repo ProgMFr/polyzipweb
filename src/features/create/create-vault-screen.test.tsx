@@ -115,6 +115,18 @@ describe("Create screen Worker integration", () => {
     expect(manifest).toContainElement(screen.getByRole("table", { name: "Files" }));
   });
 
+  it("shows hidden-file capacity as a progress bar only after files are added", async () => {
+    const { container } = await renderCreate();
+    expect(screen.queryByRole("progressbar", { name: "Hidden-file capacity used" })).not.toBeInTheDocument();
+
+    chooseFiles(container);
+    const capacity = screen.getByRole("progressbar", { name: "Hidden-file capacity used" });
+    expect(capacity).toHaveAttribute("max", String(MAX_HIDDEN_FILE_BYTES));
+    expect(capacity).toHaveAttribute("value", "1");
+    expect(capacity).toHaveAttribute("aria-valuetext", "1 B / 500 MiB");
+    expect(screen.queryByText(/64 MiB cover/i)).not.toBeInTheDocument();
+  });
+
   it("submits the selected files to the Worker, downloads its result, and clears passwords", async () => {
     const result = createdVault();
     worker.create.mockResolvedValue(result);
@@ -158,7 +170,7 @@ describe("Create screen Worker integration", () => {
     expect(screen.getByRole("progressbar", { name: "Encrypting data" })).toHaveAttribute("aria-valuenow", "50");
     expect(screen.getByRole("button", { name: "Review & create" })).toBeDisabled();
     const popup = screen.getByRole("dialog", { name: "Processing" });
-    expect(popup).toContainElement(screen.getByRole("progressbar"));
+    expect(popup).toContainElement(within(popup).getByRole("progressbar"));
     expect(screen.getByRole("main")).not.toContainElement(popup);
     expect(screen.getByRole("button", { name: "Cancel" })).toBeEnabled();
     expect(screen.getByRole("checkbox", { name: "Password protection" })).toBeDisabled();
@@ -271,7 +283,7 @@ describe("Create screen Worker integration", () => {
     fireEvent.click(screen.getByRole("button", { name: "Remove file-000.txt" }));
     expect(screen.queryByRole("button", { name: "file-000.txt" })).not.toBeInTheDocument();
     expect(second).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByText("Total: 2 files ·", { exact: false })).toBeInTheDocument();
+    expect(screen.getByText("Total: 2 files")).toBeInTheDocument();
     expect(worker.create).not.toHaveBeenCalled();
   });
 

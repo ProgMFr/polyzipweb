@@ -134,7 +134,45 @@ html[data-reduce-motion="true"] .scramble-label__output { visibility: hidden; }
 .terminal-languages button { min-height: 44px; min-width: 32px; padding: 0; background: none; }
 .terminal-languages button[aria-pressed="true"] { color: var(--primary); font-weight: 600; }
 .terminal-languages button:hover { color: var(--primary-hover); }
-.terminal-author { padding-inline-start: 24px; border-inline-start: 1px solid var(--border); color: var(--accent); white-space: nowrap; }
+.terminal-author {
+  position: relative;
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 4px 12px;
+  border: 1px solid rgb(217 178 244 / 58%);
+  background: rgb(17 28 35 / 72%);
+  color: var(--text);
+  font-size: .78em;
+  line-height: 1;
+  letter-spacing: .035em;
+  white-space: nowrap;
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+.terminal-author::before,
+.terminal-author::after {
+  position: absolute;
+  color: var(--primary);
+  font-size: 8px;
+  line-height: 1;
+}
+.terminal-author::before { content: "┌"; inset: -1px auto auto -1px; }
+.terminal-author::after { content: "┘"; inset: auto -1px -1px auto; }
+.terminal-author__role {
+  color: var(--primary);
+  font-size: .78em;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.terminal-author__separator { color: var(--border-strong); }
+.terminal-author__name { color: var(--accent); font-weight: 600; }
+.terminal-author:hover {
+  border-color: var(--primary);
+  background: rgb(17 28 35 / 94%);
+}
+.terminal-author:hover .terminal-author__name { color: var(--text); }
 .workspace-content { flex: 1; min-width: 0; }
 .screen { display: flex; flex-direction: column; width: 100%; min-width: 0; gap: 13px; margin: 0; padding: 16px 22px; }
 .screen-heading { min-width: 0; }
@@ -313,7 +351,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); }
   .terminal-header { gap: 24px; }
   .terminal-nav { gap: 18px; }
   .terminal-header__meta { gap: 16px; }
-  .terminal-author { padding-inline-start: 16px; }
+  .terminal-author { padding-inline: 9px; }
 }
 @media (max-width: 1000px) {
   .terminal-header { flex-wrap: wrap; gap: 6px 20px; }

@@ -55,6 +55,9 @@ describe("automatic circuit background", () => {
     expect(background).toHaveAttribute("aria-hidden", "true");
     expect(background).not.toHaveAttribute("tabindex");
     expect(board).toHaveAttribute("viewBox", "0 0 1600 900");
+    expect(board.querySelector("pattern")).toHaveAttribute("id", "polyzip-circuit-grid");
+    expect(board.querySelectorAll("pattern path")).toHaveLength(11);
+    expect(board.querySelectorAll("pattern circle")).toHaveLength(21);
     expect(board.querySelectorAll("[data-signal]")).toHaveLength(4);
     expect(board.querySelectorAll("circle").length).toBeGreaterThan(30);
     expect(background.querySelector(

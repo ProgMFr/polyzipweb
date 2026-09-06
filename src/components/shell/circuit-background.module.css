@@ -14,6 +14,22 @@
   height: 100%;
 }
 
+.grid { opacity: .72; }
+
+.gridTraces {
+  fill: none;
+  stroke: rgb(110 217 235 / 18%);
+  stroke-width: 1.5;
+}
+
+.gridTraces path:nth-child(3n) { stroke: rgb(217 178 244 / 15%); }
+
+.gridNodes circle {
+  fill: #04090d;
+  stroke: rgb(110 217 235 / 26%);
+  stroke-width: 1.5;
+}
+
 .traces,
 .signals {
   fill: none;
@@ -80,6 +96,7 @@
 }
 
 @media (max-width: 600px) {
+  .grid { opacity: .5; }
   .traces path { stroke-opacity: .68; }
   .traces path:nth-child(n + 7),
   .nodes circle:nth-child(n + 31),

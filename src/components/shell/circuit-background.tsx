@@ -55,6 +55,57 @@ export function CircuitBackground({ reduceMotion = false }: { reduceMotion?: boo
         preserveAspectRatio="xMidYMid slice"
         focusable="false"
       >
+        <defs>
+          <pattern
+            id="polyzip-circuit-grid"
+            width="240"
+            height="180"
+            patternUnits="userSpaceOnUse"
+          >
+            <g className={styles.gridTraces}>
+              <path d="M0 24H44V58H92L122 88H180V42H240" />
+              <path d="M0 112H56V88H104V138H154L184 168H240" />
+              <path d="M22 0V34H66V72" />
+              <path d="M142 0V28H196V72H222" />
+              <path d="M18 180V148H70V120" />
+              <path d="M132 180V152H208V118H240" />
+              <path d="M92 58V32H118" />
+              <path d="M154 138V112H188" />
+              <path d="M180 88H216V102" />
+              <path d="M0 154H38L62 130H86" />
+              <path d="M240 76H214L194 96H162" />
+            </g>
+            <g className={styles.gridNodes}>
+              <circle cx="44" cy="24" r="3" />
+              <circle cx="44" cy="58" r="3" />
+              <circle cx="92" cy="58" r="3" />
+              <circle cx="122" cy="88" r="3" />
+              <circle cx="180" cy="88" r="3" />
+              <circle cx="180" cy="42" r="3" />
+              <circle cx="56" cy="112" r="3" />
+              <circle cx="56" cy="88" r="3" />
+              <circle cx="104" cy="88" r="3" />
+              <circle cx="104" cy="138" r="3" />
+              <circle cx="154" cy="138" r="3" />
+              <circle cx="184" cy="168" r="3" />
+              <circle cx="66" cy="72" r="3" />
+              <circle cx="222" cy="72" r="3" />
+              <circle cx="70" cy="120" r="3" />
+              <circle cx="208" cy="118" r="3" />
+              <circle cx="118" cy="32" r="3" />
+              <circle cx="188" cy="112" r="3" />
+              <circle cx="216" cy="102" r="3" />
+              <circle cx="86" cy="130" r="3" />
+              <circle cx="162" cy="96" r="3" />
+            </g>
+          </pattern>
+        </defs>
+        <rect
+          className={styles.grid}
+          width="1600"
+          height="900"
+          fill="url(#polyzip-circuit-grid)"
+        />
         <g className={styles.traces}>
           {CIRCUITS.map((path) => <path key={path} d={path} />)}
         </g>

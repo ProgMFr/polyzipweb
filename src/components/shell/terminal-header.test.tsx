@@ -78,11 +78,12 @@ describe("terminal header navigation", () => {
     expect(brand.querySelector("img")).toHaveAttribute("src", "/brand/polyzip-logo-nightwire.png");
   });
 
-  it("presents the developer credit as a labeled identity badge", async () => {
+  it("presents the developer name as an accessible code signature", async () => {
     await renderHeader();
-    const credit = screen.getByLabelText("Developer: Muhamed Farqad");
+    const credit = screen.getByLabelText("Muhamed Farqad, Developer");
 
-    expect(credit).toHaveTextContent("Developer//Muhamed Farqad");
+    expect(credit).toHaveTextContent("Muhamed Farqad");
+    expect(credit).not.toHaveTextContent("Developer");
   });
 
   it("changes language, pressed states, navigation labels, direction and saved preference", async () => {

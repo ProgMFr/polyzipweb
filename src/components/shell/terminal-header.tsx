@@ -44,15 +44,14 @@ export function TerminalHeader() {
           <span aria-hidden="true">/</span>
           <button type="button" lang="ar" aria-pressed={locale === "ar"} onClick={() => setLocale("ar")}>العربية</button>
         </div>
-        <span
+        <code
           className="terminal-author"
           dir="ltr"
-          aria-label="Developer: Muhamed Farqad"
+          aria-label="Muhamed Farqad, Developer"
         >
-          <span className="terminal-author__role">Developer</span>
-          <span className="terminal-author__separator" aria-hidden="true">//</span>
-          <strong className="terminal-author__name">Muhamed Farqad</strong>
-        </span>
+          <span className="terminal-author__first">Muhamed</span>{" "}
+          <strong className="terminal-author__last">Farqad</strong>
+        </code>
       </div>
     </header>
   );
